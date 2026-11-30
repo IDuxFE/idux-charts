@@ -61,7 +61,9 @@ jobs:
     name: Browser tests (${{ matrix.browser }}, random third)
     runs-on: macos-15-intel
     needs: browser-build
-    timeout-minutes: 15
+    # Include dependency setup and variable-cost random partitions in the job budget.
+    # Per-test timeouts, retries and complete-catalogue verification remain unchanged.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
