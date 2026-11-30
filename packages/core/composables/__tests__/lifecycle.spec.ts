@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, defineComponent, h, nextTick, reactive, shallowRef } from 'vue'
 import type { EChartsType } from 'echarts/core'
 
-vi.mock('echarts/core', () => ({ init: vi.fn(), use: vi.fn() }))
+vi.mock('echarts/core', () => ({ init: vi.fn(), use: vi.fn(), version: '6.1.0' }))
 vi.mock('../useResizeObserver', () => ({ useResizeObserver: vi.fn() }))
 import { init } from 'echarts/core'
 import { useChart } from '../useChart'

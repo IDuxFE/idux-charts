@@ -148,6 +148,10 @@ Radar、Gauge、LiquidFill 和 Map 仅修改 `loading`、事件、`group` 或容
 
 内置 Plot 的分类色标默认使用圆角为 1px 的矩形，`seer` 主题也使用该色标。原生图例可通过 `legend.icon` 指定其他图标，分类布局可通过 `legend.data` 指定图例项及图标。`createLegendIcon(width = 12, height = 12)` 返回 ECharts `path://` 图标字符串，可从 `@idux/charts` 或 `@idux/charts-core` 导入。自定义图例尺寸时可同时设置 `legend.itemWidth`、`legend.itemHeight`，并用相同尺寸调用该函数。
 
+默认 HTML Tooltip 挂载到独立浮层中，按浏览器可见区域自动避让，并保留 8px 边距，避免小卡片的 `overflow: hidden` 裁切。超出可见区域的内容限宽、限高并支持内部滚动。页面或祖先容器滚动、窗口缩放时隐藏旧提示，下次悬停重新定位；进入元素全屏时浮层跟随包含当前图表的全屏元素，退出后恢复。卸载图表会清理浮层及监听器。
+
+显式设置 `tooltip.position`、`appendTo`、`appendToBody`、`confine`、`align` 或 `verticalAlign` 时，位置交给业务和 ECharts 原生行为处理；`renderMode: 'richText'` 也保持原生行为。默认 HTML Tooltip 可进入以滚动内容，显式 `enterable: false` 优先。自定义 `formatter` 不影响默认定位策略。ECharts 5.4 使用 `appendToBody` 兼容桥接，支持相同的卡片避让、滚动和全屏行为。
+
 `seer` 主题的浅色提示框背景为 `rgba(251, 253, 255, 0.72)`。导入 `@idux/charts/dist/style.css` 后，HTML 提示框带有 4px 背景模糊；不支持背景模糊的浏览器仍显示半透明背景。显式设置的 `tooltip.backgroundColor` 优先。
 
 ### 自定义 Tooltip

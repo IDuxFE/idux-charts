@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test'
-import { test, expect, clickSvg, hoverSvg } from './helpers'
+import { chartTooltip, test, expect, clickSvg, hoverSvg } from './helpers'
 
 function sampleTravel(label: Locator) {
   return label.evaluate(async element => {
@@ -37,7 +37,7 @@ for (const shape of ['文字', '矩形标签', '圆形气泡']) {
       })
       .toBeGreaterThan(0.1)
     await hoverSvg(demo.locator('[_echarts_instance_]'), label)
-    await expect(demo.locator('.charts-tooltips')).toBeVisible()
+    await expect(await chartTooltip(demo, '.charts-tooltips')).toBeVisible()
     await expect.poll(() => sampleTravel(label)).toBeLessThan(0.01)
     const hovered = await position()
     await page.mouse.move(0, 0)

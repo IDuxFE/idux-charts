@@ -22,6 +22,7 @@ import { createChartLoading } from './chartLoading'
 use([PictorialBarChart])
 
 import { createTooltipTheme } from './tooltipTheme'
+import { createTooltipLayout } from './tooltipLayout'
 import { useResizeObserver } from './useResizeObserver'
 import type { ChartProps } from '../types'
 import { CHART_THEME_TOKEN } from '../themes/token'
@@ -87,6 +88,10 @@ export function useChart<U extends ChartProps>(
   }
 
   const tooltipTheme = createTooltipTheme(() => containerRef.value)
+  const tooltipLayout = createTooltipLayout(
+    () => containerRef.value,
+    () => chartRef.value,
+  )
   const loadingOverlay = createChartLoading()
 
   const initChart = (initialOption?: ChartProps, initOption = mergedInitOption.value) => {
@@ -103,7 +108,7 @@ export function useChart<U extends ChartProps>(
     try {
       instance.on('rendered', tooltipTheme.rendered)
       instance.setOption(
-        tooltipTheme.prepare(initialOption ?? restOptions),
+        tooltipTheme.prepare(tooltipLayout.prepare(initialOption ?? restOptions)),
         mergedSetOptionOpts.value,
       )
       tooltipTheme.sync(instance)
@@ -112,6 +117,7 @@ export function useChart<U extends ChartProps>(
       prevSetOptionOpts = cloneDeep(mergedSetOptionOpts.value)
     } catch (error) {
       instance.dispose()
+      tooltipLayout.dispose()
       boundEvents = []
       loadingOverlay.remove()
       throw error
@@ -125,6 +131,7 @@ export function useChart<U extends ChartProps>(
   }
 
   const destroyChart = () => {
+    tooltipLayout.dispose()
     loadingOverlay.remove()
     if (chartRef.value) {
       chartRef.value.dispose()
@@ -179,7 +186,7 @@ export function useChart<U extends ChartProps>(
         const next = setOptionOpts?.notMerge
           ? restoreGeoInteraction(instance, prevRestOptions.value, restOptions)
           : restOptions
-        instance.setOption(tooltipTheme.prepare(next), setOptionOpts)
+        instance.setOption(tooltipTheme.prepare(tooltipLayout.prepare(next)), setOptionOpts)
         if (updateChanged || restOptions.darkMode !== prevRestOptions.value?.darkMode) {
           tooltipTheme.sync(instance)
         } else {

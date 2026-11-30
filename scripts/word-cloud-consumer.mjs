@@ -73,7 +73,8 @@ window.cloudDarkFill=getAlphaColor(seerColors[0],0.2);
 window.cloudPrimary=seerColors[0];
 window.cloudShowTooltip=()=>chart('text').dispatchAction({type:'showTip',seriesIndex:0,dataIndex:0});
 window.cloudTooltip=()=>{
- const el=document.querySelector('[data-shape="text"] .ix-chart-tooltip');
+ const owner=document.querySelector('[data-shape="text"] [_echarts_instance_]').dataset.ixChartTooltip;
+ const el=document.querySelector('.'+owner);
  return {title:el?.querySelector('.charts-tooltips-title')?.textContent,
    value:el?.querySelector('.charts-tooltips-item-value')?.textContent,
    theme:el?.dataset.ixChartTheme};

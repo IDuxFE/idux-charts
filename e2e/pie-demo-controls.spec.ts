@@ -1,4 +1,12 @@
-import { test, expect, hoverPieSector, hoverSvg, clickSvg, pressSliderKeys } from './helpers'
+import {
+  chartTooltip,
+  test,
+  expect,
+  hoverPieSector,
+  hoverSvg,
+  clickSvg,
+  pressSliderKeys,
+} from './helpers'
 
 const heading = (title: string) => new RegExp(`^${title}\\s*#?\\s*$`)
 
@@ -75,8 +83,8 @@ test('iDux responsive controls change both dimensions and keep large examples at
   await expect(chart).not.toContainText('统计总数')
   await block.getByText('实心', { exact: true }).click()
   await hoverPieSector(chart)
-  await expect(chart.locator('.charts-tooltips')).toContainText('资产分布')
-  await expect(chart.locator('.charts-tooltips')).toContainText('分类')
+  await expect(await chartTooltip(chart, '.charts-tooltips')).toContainText('资产分布')
+  await expect(await chartTooltip(chart, '.charts-tooltips')).toContainText('分类')
   await page.mouse.move(0, 0)
   const titles = await page
     .locator('.archive-app-demo')
@@ -101,10 +109,8 @@ test('lightweight card tooltip uses 12px text', async ({ page }) => {
   })
   const chart = block.locator('[_echarts_instance_]')
   await hoverPieSector(chart)
-  const tooltip = chart
-    .locator('div')
-    .filter({ hasText: /^图例\d: \d+$/ })
-    .last()
+  const tooltip = await chartTooltip(chart, '.ix-chart-tooltip')
+  await expect(tooltip).toHaveText(/^图例\d: \d+$/)
   await expect(tooltip).toBeVisible()
   await expect(tooltip).toHaveCSS('font-size', '12px')
 })
@@ -261,13 +267,13 @@ test('large pie demos switch shapes and loading and show business tooltips', asy
   })
   const riskChart = risk.locator('[_echarts_instance_]')
   await hoverPieSector(riskChart)
-  await expect(riskChart.locator('.charts-tooltips')).toBeVisible()
-  await expect(riskChart.locator('.charts-tooltips')).toContainText('占全部风险')
-  await expect(riskChart.locator('.charts-tooltips')).toContainText('当前筛选范围')
+  await expect(await chartTooltip(riskChart, '.charts-tooltips')).toBeVisible()
+  await expect(await chartTooltip(riskChart, '.charts-tooltips')).toContainText('占全部风险')
+  await expect(await chartTooltip(riskChart, '.charts-tooltips')).toContainText('当前筛选范围')
   await page.mouse.move(0, 0)
   const legendLabel = riskChart.locator('svg text').filter({ hasText: /^严重$/ })
   await hoverSvg(riskChart.locator('svg'), legendLabel)
-  const legendTooltip = riskChart.locator('.charts-tooltips')
+  const legendTooltip = await chartTooltip(riskChart, '.charts-tooltips')
   await expect(legendTooltip).toBeVisible()
   await expect(legendTooltip).toContainText('严重')
   await expect(legendTooltip).toContainText('风险数量')

@@ -30,6 +30,11 @@ fontReady.then(async () => {
     mountPieVariants()
     return
   }
+  if (location.search === '?tooltip-layout') {
+    const { default: TooltipLayout } = await import('./TooltipLayout.vue')
+    createApp(TooltipLayout).mount('#app')
+    return
+  }
   if (location.search === '?loading') {
     const { default: Loading } = await import('./Loading.vue')
     createApp(Loading).mount('#app')

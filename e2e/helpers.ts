@@ -212,3 +212,19 @@ export async function reloadDemo(demo: Locator) {
     await recording.dispose()
   }
 }
+
+/** Locate the instance-owned tooltip even when it is portalled outside the demo. */
+export async function chartTooltip(
+  chart: Locator,
+  selector = '.charts-tooltips',
+): Promise<Locator> {
+  const className = await chart.evaluate(element => {
+    const canvas = element.matches('[_echarts_instance_]')
+      ? element
+      : element.querySelector('[_echarts_instance_]')
+    return (canvas as HTMLElement)?.dataset.ixChartTooltip
+  })
+  if (!className) throw new Error('Chart tooltip ownership is not ready')
+  const root = chart.page().locator(`.${className}`)
+  return selector === '.ix-chart-tooltip' ? root : root.locator(selector)
+}

@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { test, expect, hoverCategory, reloadDemo } from './helpers'
+import { chartTooltip, test, expect, hoverCategory, reloadDemo } from './helpers'
 
 const multiChartDemos: Record<string, number> = {
   'gauge/Basic.vue': 4,
@@ -103,7 +103,7 @@ test('stacked area tooltip shows missing ranges and recovers when data returns',
     has: page.getByRole('heading', { name: /^堆叠面积图（状态示例）\s*#?\s*$/ }),
   })
   const chart = demo.locator('[_echarts_instance_]')
-  const tooltip = chart.locator('.charts-tooltips')
+  const tooltip = await chartTooltip(chart, '.charts-tooltips')
   const title = tooltip.locator('.charts-tooltips-title')
   const rows = tooltip.locator('.charts-tooltips-item')
   const hoverSample = async (day: string) => {
@@ -120,13 +120,15 @@ test('stacked area tooltip shows missing ranges and recovers when data returns',
   await hoverSample('07-05')
   await expect(title).toHaveText('07-05 00:00 – 07-05 12:00')
   await expect(rows).toHaveCount(0)
-  await expect(chart).toContainText('采集任务未返回结果')
+  await expect(await chartTooltip(chart, '.ix-chart-tooltip')).toContainText('采集任务未返回结果')
 
   await demo.getByText('正常', { exact: true }).click()
   await hoverSample('07-05')
   await expect(title).toHaveText('07-05 00:00')
   await expect(rows).toHaveCount(5)
-  await expect(chart).not.toContainText('采集任务未返回结果')
+  await expect(await chartTooltip(chart, '.ix-chart-tooltip')).not.toContainText(
+    '采集任务未返回结果',
+  )
   await expect(chart).toHaveAttribute('_echarts_instance_', instance!)
 })
 

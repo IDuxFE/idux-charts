@@ -1,4 +1,4 @@
-import { test, expect, hoverCategory } from './helpers'
+import { chartTooltip, test, expect, hoverCategory } from './helpers'
 
 test('external overrides keep the hover band behind the bar and stripes above it', async ({
   page,
@@ -13,9 +13,9 @@ test('external overrides keep the hover band behind the bar and stripes above it
   await expect(chart.locator('svg path[fill="#8352cc" i]:not([transform])')).toHaveCount(5)
   const label = chart.locator('svg text').filter({ hasText: /^周一$/ })
   await hoverCategory(chart.locator('svg'), label, 140)
-  await expect(chart.locator('.charts-tooltips')).toBeVisible()
-  await expect(chart.locator('.charts-tooltips-item')).toHaveCount(1)
-  await expect(chart.locator('.charts-tooltips')).toContainText('120 次')
+  await expect(await chartTooltip(chart, '.charts-tooltips')).toBeVisible()
+  await expect(await chartTooltip(chart, '.charts-tooltips-item')).toHaveCount(1)
+  await expect(await chartTooltip(chart, '.charts-tooltips')).toContainText('120 次')
 
   // The silent stripe series must not hide or duplicate the bar's default value label.
   await expect(chart.locator('svg').getByText('120', { exact: true })).toHaveCount(1)
@@ -45,7 +45,7 @@ test('external overrides keep the hover band behind the bar and stripes above it
     )
     .toEqual({ bandFound: true, barAfterBand: true, stripeAfterBar: true })
   await page.mouse.move(0, 0)
-  await expect(chart.locator('.charts-tooltips')).not.toBeVisible()
+  await expect(await chartTooltip(chart, '.charts-tooltips')).not.toBeVisible()
   await expect
     .poll(async () =>
       chart

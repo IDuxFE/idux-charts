@@ -1,7 +1,14 @@
 import type { Locator, Page } from '@playwright/test'
 import { barDemoKeys, openDemo } from './demoFixtures'
 
-import { test, expect, clickSvg, hoverSvg, hoverCategory as hoverCategoryLabel } from './helpers'
+import {
+  chartTooltip,
+  test,
+  expect,
+  clickSvg,
+  hoverSvg,
+  hoverCategory as hoverCategoryLabel,
+} from './helpers'
 
 const barPaths = 'path[fill^="url("]:not([transform])'
 const referencePath = 'path[stroke="#F5654F"][stroke-dasharray]'
@@ -239,7 +246,7 @@ test('missing data shows a persistent red band and a reason on hover', async ({ 
   const demo = await openDemo(page, barDemoKeys['基础柱状图-竖向']!)
   const chart = demo.locator('[_echarts_instance_]')
   const svg = chart.locator('svg')
-  const tooltip = chart.locator('.charts-tooltips')
+  const tooltip = await chartTooltip(chart, '.charts-tooltips')
   const band = svg.locator(missingPath)
   await selectState(demo, missingState)
   await expect(band).toBeVisible()
@@ -274,9 +281,11 @@ test('grouped hover keeps valid values and shows reasons for only the missing se
   await selectState(demo, missingState)
   await hoverCategory(svg, '2024')
   await expect(svg.locator(missingPath)).toHaveCount(2)
-  await expect(chart.locator('.charts-tooltips-item')).toHaveCount(2)
+  await expect(await chartTooltip(chart, '.charts-tooltips-item')).toHaveCount(2)
   await expect(
-    chart.getByText('大闸蟹: 数据缺失，采集结果未包含此系列，请检查采集配置'),
+    (await chartTooltip(chart, '.ix-chart-tooltip')).getByText(
+      '大闸蟹: 数据缺失，采集结果未包含此系列，请检查采集配置',
+    ),
   ).toBeVisible()
 })
 
@@ -292,7 +301,7 @@ test('the gray hover band adds 6px to each side of a bar', async ({ page }) => {
 
   // The tooltip still opens when the cursor is in the category but outside the band.
   await page.mouse.move(bounds.x + bounds.width / 2 + 28, chart.y + chart.height / 3)
-  await expect(demo.locator('.charts-tooltips-title')).toHaveText('微信网页')
+  await expect(await chartTooltip(demo, '.charts-tooltips-title')).toHaveText('微信网页')
   await expect(band).toHaveAttribute('stroke-width', '22')
   const center = await band.evaluate(el => {
     const line = el as SVGGraphicsElement
@@ -315,7 +324,7 @@ test('category bars follow the site theme for the slider, tooltip and data state
   await expect(svg.locator('path[fill="rgb(104,159,255)"][fill-opacity="0.24"]')).toBeAttached()
   await hoverCategory(svg, '微信网页')
   await expect(svg.locator('path[stroke="rgb(128,137,153)"][stroke-opacity="0.25"]')).toBeAttached()
-  const tooltip = chart.locator('.charts-tooltips')
+  const tooltip = await chartTooltip(chart, '.charts-tooltips')
   await expect(tooltip.locator('..')).toHaveCSS('background-color', 'rgb(10, 12, 15)')
   await expect(tooltip.locator('.charts-tooltips-title')).toHaveCSS('color', 'rgb(244, 248, 255)')
 
@@ -632,11 +641,13 @@ test('bar legend paging preserves zoom, selection and wheel behavior', async ({ 
   await expect(labels.first()).toHaveText('服务器')
 })
 
-test('bar legend tooltips keep five columns above the legend after selection', async ({ page }) => {
+test('bar legend tooltips keep five columns within the viewport after selection', async ({
+  page,
+}) => {
   const { demo, svg } = await openPagedLegend(page)
   await clickSvg(svg, svg.getByText('服务器', { exact: true }))
   await hoverCategory(svg, '2022')
-  const columns = demo.locator('.charts-tooltips-column')
+  const columns = await chartTooltip(demo, '.charts-tooltips-column')
   await expect(columns).toHaveCount(5)
   await expect
     .poll(() => columns.evaluateAll(nodes => nodes.map(node => node.children.length)))
@@ -650,13 +661,21 @@ test('bar legend tooltips keep five columns above the legend after selection', a
   )
   await expect(async () => {
     const positions = await demo.evaluate(element => {
-      const tooltip = element.querySelector('.charts-tooltips')!.getBoundingClientRect()
+      const owner = (element.querySelector('[_echarts_instance_]') as HTMLElement).dataset
+        .ixChartTooltip
+      const tooltip = document.querySelector(`.${owner} .charts-tooltips`)!.getBoundingClientRect()
       const legend = [...element.querySelectorAll('svg text')]
         .find(label => label.textContent === '服务器')!
         .getBoundingClientRect()
-      return { bottom: tooltip.bottom, legendTop: legend.top }
+      return {
+        bottom: tooltip.bottom,
+        top: tooltip.top,
+        viewportHeight: innerHeight,
+        legendTop: legend.top,
+      }
     })
-    expect(positions.bottom).toBeLessThan(positions.legendTop)
+    expect(positions.top).toBeGreaterThanOrEqual(8)
+    expect(positions.bottom).toBeLessThanOrEqual(positions.viewportHeight - 8)
   }).toPass({ timeout: 5000 })
 })
 
@@ -701,7 +720,7 @@ test('external options override the category defaults and can be removed', async
   await expect.poll(() => thickness(customBars)).toBeCloseTo(14)
   await expect(svg.getByText('500', { exact: true })).toBeVisible()
   await hoverCategory(svg, '周一')
-  await expect(chart.locator('.charts-tooltips-item-value')).toHaveText('120 次')
+  await expect(await chartTooltip(chart, '.charts-tooltips-item-value')).toHaveText('120 次')
 
   await toggle.click()
   await expect(customBars).toHaveCount(0)
