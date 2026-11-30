@@ -1,4 +1,4 @@
-import { test, expect, hoverPieSector, hoverSvg } from './helpers'
+import { chartTooltip, test, expect, hoverPieSector, hoverSvg } from './helpers'
 
 for (const title of [
   '实心饼图',
@@ -21,7 +21,7 @@ for (const title of [
       has: page.getByRole('heading', { name: new RegExp(`^${title}\\s*#?\\s*$`) }),
     })
     const chart = demo.locator('[_echarts_instance_]')
-    const tooltip = chart.locator('.ix-chart-tooltip')
+    const tooltip = await chartTooltip(chart, '.ix-chart-tooltip')
     const decorated = title === '大尺寸：多层装饰环图'
     for (const dark of [true, false]) {
       await chart.scrollIntoViewIfNeeded()
@@ -69,7 +69,7 @@ for (const missing of [false, true]) {
     await chart.scrollIntoViewIfNeeded()
     const label = chart.locator('svg text').filter({ hasText: missing ? /^图例4$/ : /^严重$/ })
     await hoverSvg(chart.locator('svg'), label)
-    const tooltip = chart.locator('.charts-tooltips')
+    const tooltip = await chartTooltip(chart, '.charts-tooltips')
     await expect(tooltip).toBeVisible()
     await expect(tooltip.locator('..')).toContainText(missing ? '缺失原因' : '当前筛选范围')
     await expect(tooltip.locator('..')).toHaveCSS('background-color', 'rgb(10, 12, 15)')

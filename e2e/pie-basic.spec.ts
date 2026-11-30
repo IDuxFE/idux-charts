@@ -1,4 +1,4 @@
-import { test, expect, clickSvg, hoverPieSector } from './helpers'
+import { chartTooltip, test, expect, clickSvg, hoverPieSector } from './helpers'
 import { comparePixels } from './comparePixels'
 import { fixtureBaseURL } from './environment'
 
@@ -76,7 +76,7 @@ test('built-in pie retains interaction and cleanly switches to an explicit layou
   const actual = page.getByTestId('actual')
   await expect(page.getByTestId('ready-count')).toHaveText('1')
   const point = await hoverPieSector(actual)
-  await expect(actual.locator('.charts-tooltips')).toContainText('图例1')
+  await expect(await chartTooltip(actual, '.charts-tooltips')).toContainText('图例1')
   await page.mouse.click(point.x, point.y)
   await expect(page.getByTestId('click-count')).toHaveText('1')
   await page.mouse.move(0, 0)

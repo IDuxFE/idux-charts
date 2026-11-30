@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test'
-import { test, expect } from './helpers'
+import { chartTooltip, test, expect } from './helpers'
 import { fixtureBaseURL } from './environment'
 import { expectMapGeometry, readMapState, selectMapControl } from './mapDemoHelpers'
 
@@ -73,7 +73,7 @@ for (const kind of ['status', 'density', 'lines'] as const) {
         await page.mouse.move(0, 0)
         await expect.poll(() => regionFill(chart, coordinate)).not.toBeNull()
         const normalFill = await regionFill(chart, coordinate)
-        const tooltip = chart.locator('.charts-tooltips')
+        const tooltip = await chartTooltip(chart, '.charts-tooltips')
         const hoverRegion = async (value: number) => {
           const point = await regionPoint(chart, coordinate)
           await page.mouse.move(point.x, point.y)

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { test, expect, clickSvg } from './helpers'
+import { test, expect, clickSvg, chartTooltip } from './helpers'
 import { fixtureBaseURL } from './environment'
 
 test.use({ baseURL: fixtureBaseURL })
@@ -41,7 +41,9 @@ test.describe('category area browser behavior', () => {
     const chart = page.getByTestId('container')
     await expect(chart.locator('svg pattern[width="4"][height="1"]').first()).toBeAttached()
     await clickData(page)
-    await expect(chart).toContainText(JSON.stringify(expected))
+    await expect(await chartTooltip(chart, '.ix-chart-tooltip')).toContainText(
+      JSON.stringify(expected),
+    )
     await expect(page.getByTestId('clicks')).toHaveText('1')
     expect(JSON.parse(await page.getByTestId('payload').innerText())).toEqual({
       name: 'B',

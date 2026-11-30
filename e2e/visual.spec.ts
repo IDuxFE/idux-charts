@@ -1,4 +1,4 @@
-import { test, expect, hoverCategory } from './helpers'
+import { chartTooltip, test, expect, hoverCategory } from './helpers'
 import { fixtureBaseURL } from './environment'
 import { expectMapGeometry, selectMapControl } from './mapDemoHelpers'
 
@@ -39,7 +39,7 @@ test('single-series area keeps its fitted stripe during hover', async ({ page })
   const bounds = await chart.boundingBox()
   expect(bounds).not.toBeNull()
   await page.mouse.move(bounds!.x + bounds!.width * 0.55, bounds!.y + 190)
-  await expect(chart.locator('.charts-tooltips')).toBeVisible()
+  await expect(await chartTooltip(chart, '.charts-tooltips')).toBeVisible()
   await expect(stripe).toHaveAttribute('height', '320')
 })
 
@@ -48,7 +48,7 @@ test('bar hover tooltip excludes the helper series and preserves appearance', as
   const chart = page.locator('#app [_echarts_instance_]')
   const label = chart.locator('svg text').filter({ hasText: /^星期二$/ })
   await hoverCategory(chart.locator('svg'), label, 140)
-  const tooltip = chart.locator('.charts-tooltips')
+  const tooltip = await chartTooltip(chart, '.charts-tooltips')
   const row = tooltip.locator('.charts-tooltips-item')
   await expect(tooltip).toBeVisible()
   await expect(row).toHaveCount(1)

@@ -125,6 +125,7 @@ const root = createApp({setup() { return () => h('main', {}, [
   button('theme', () => { dark.value = !dark.value }),
   button('mount', () => { mounted.value = !mounted.value }),
   button('slot', () => { slotVisible.value = !slotVisible.value }),
+  button('fullscreen-tooltip', () => document.querySelector('[data-kind="line"]').requestFullscreen()),
   ...(mounted.value ? kinds.map(([kind, component]) => {
     const data = [10 + revision.value, 20, 30];
     const props = {
@@ -165,6 +166,7 @@ window.readCharts = () => Array.from(document.querySelectorAll('[data-kind]')).m
   const chart = el && getInstanceByDom(el), option = chart?.getOption(), data = option?.series?.[0]?.data?.[0];
   return {kind: section.dataset.kind, filled: !!option?.series?.[0]?.areaStyle, id: chart?.id, title: option?.title?.[0]?.text, value: section.dataset.kind === 'map' ? data?.value?.[2] : Array.isArray(data) ? data[0] : typeof data === 'object' ? (Array.isArray(data.value) ? data.value[0] : data.value) : data, paths: el?.querySelectorAll('svg path').length || 0, exposed: root.$refs[section.dataset.kind]?.getEChartsInstance() === chart, domAttrs: el?.getAttribute('role') === 'img' && el?.getAttribute('aria-label') === section.dataset.kind + ' chart' && el?.getAttribute('tabindex') === '0' && option?.role === undefined};
 });
+window.showLineTooltip = () => getInstanceByDom(document.querySelector('[data-kind="line"] [_echarts_instance_]')).dispatchAction({type:'showTip', x:140, y:80});
 window.allDisposed = () => instances.length > 0 && instances.every(chart => chart.isDisposed());
 const areaChart = () => {
   const el = document.querySelector('[data-kind="area"] [_echarts_instance_]');
@@ -247,6 +249,56 @@ window.bulletState = () => {
     expect((await state()).map(chart => chart.exposed)).toEqual(Array(12).fill(true))
     expect((await state()).map(chart => chart.domAttrs)).toEqual(Array(12).fill(true))
     expect((await state()).find(chart => chart.kind === 'area-default').filled).toBe(true)
+    // Exercise the body-coordinate bridge on real ECharts 5.4 as well as appendTo engines.
+    const line = page.locator('[data-kind="line"]')
+    await line.evaluate(element => {
+      element.style.cssText =
+        'position:fixed;left:30px;top:30px;width:400px;height:120px;overflow:hidden;z-index:100;'
+      element.firstElementChild.style.width = '400px'
+      element.firstElementChild.style.height = '240px'
+    })
+    const tooltipClass = await line
+      .locator('[_echarts_instance_]')
+      .getAttribute('data-ix-chart-tooltip')
+    const tooltip = page.locator(`.${tooltipClass}`)
+    const showTooltip = async () => {
+      await expect
+        .poll(async () => {
+          await page.evaluate(() => window.showLineTooltip())
+          return tooltip.isVisible()
+        })
+        .toBe(true)
+      const bounds = await tooltip.boundingBox()
+      expect(bounds.x).toBeGreaterThanOrEqual(7)
+      expect(bounds.y).toBeGreaterThanOrEqual(7)
+      expect(bounds.y + bounds.height).toBeLessThanOrEqual(page.viewportSize().height - 7)
+    }
+    await showTooltip()
+    expect(await tooltip.evaluate(el => !el.closest('[data-kind="line"]'))).toBe(true)
+    await page.evaluate(() => window.scrollTo(0, 50))
+    await expect(tooltip).toBeHidden()
+    await showTooltip()
+    await page.getByTestId('fullscreen-tooltip').click()
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement !== null)).toBe(true)
+    await expect
+      .poll(() => tooltip.evaluate(el => document.fullscreenElement?.contains(el)))
+      .toBe(true)
+    await showTooltip()
+    await page.evaluate(() => document.exitFullscreen())
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement === null)).toBe(true)
+    await expect
+      .poll(() =>
+        tooltip.evaluate(
+          el => el.closest('.ix-chart-tooltip-portal').parentElement === document.body,
+        ),
+      )
+      .toBe(true)
+    await showTooltip()
+    await line.evaluate(el => {
+      el.style.cssText = 'width:400px;height:240px;'
+    })
+    await page.evaluate(() => window.scrollTo(0, 0))
+
     const beforeSlots = await state()
     await page.getByTestId('slot').click()
     await expect(page.locator('.ix-chart-overlay')).toHaveCount(12)
@@ -270,7 +322,10 @@ window.bulletState = () => {
     await expect(area.locator('svg pattern[width="4"][height="240"]').first()).toBeAttached()
     await expect.poll(() => page.evaluate(() => window.areaSeriesCount())).toBe(3)
     await page.evaluate(() => window.showAreaGap())
-    await expect(area).toContainText(
+    const areaTooltipClass = await area
+      .locator('[_echarts_instance_]')
+      .getAttribute('data-ix-chart-tooltip')
+    await expect(page.locator(`.${areaTooltipClass}`)).toContainText(
       '{"data":{"value":null,"missingReason":"Offline"},"value":null}',
     )
     await page.evaluate(() => window.zoomArea())

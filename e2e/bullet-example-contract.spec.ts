@@ -1,4 +1,4 @@
-import { test, expect, hoverSvg } from './helpers'
+import { chartTooltip, test, expect, hoverSvg } from './helpers'
 
 for (const [title, actualLabel] of [
   ['单子弹图——无范围区间', '实际值'],
@@ -14,7 +14,7 @@ for (const [title, actualLabel] of [
     const chart = demo.locator('[_echarts_instance_]')
     const bar = chart.locator('svg path[filter^="url("]').first()
     await hoverSvg(chart, bar)
-    const tooltip = chart.locator('.charts-tooltips')
+    const tooltip = await chartTooltip(chart, '.charts-tooltips')
     await expect(tooltip).toBeVisible()
     const rows = tooltip.locator('.charts-tooltips-item')
     await expect(rows).toHaveCount(2)

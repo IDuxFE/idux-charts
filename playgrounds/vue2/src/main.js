@@ -3,6 +3,7 @@ import { createWordCloudFixture } from '../../testing/word-cloud.js'
 import { createSlotsFixture } from '../../testing/slots.js'
 import Theme from './theme.js'
 import Basic from './basic.js'
+import Tooltip from './tooltip.js'
 import Vue from 'vue'
 import CompositionAPI from '@vue/composition-api'
 Vue.use(CompositionAPI)
@@ -151,15 +152,17 @@ const Slots = createSlotsFixture(undefined, coreSlots ? IxChart : IxBarChart, tr
 })
 const WordCloud = createWordCloudFixture(undefined, IxWordCloudChart, true)
 new Vue(
-  location.search.includes('word-cloud')
-    ? WordCloud
-    : location.search.includes('slots')
-      ? location.search.includes('area')
-        ? AreaSlots
-        : Slots
-      : location.search.includes('theme')
-        ? Theme
-        : location.search.includes('basic')
-          ? Basic
-          : App,
+  location.search.includes('tooltip-layout')
+    ? Tooltip
+    : location.search.includes('word-cloud')
+      ? WordCloud
+      : location.search.includes('slots')
+        ? location.search.includes('area')
+          ? AreaSlots
+          : Slots
+        : location.search.includes('theme')
+          ? Theme
+          : location.search.includes('basic')
+            ? Basic
+            : App,
 ).$mount('#app')

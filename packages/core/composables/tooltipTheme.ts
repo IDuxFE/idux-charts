@@ -14,6 +14,7 @@ export function createTooltipTheme(getContainer: () => HTMLElement | undefined) 
     const container = getContainer()
     if (!container) return
     container.dataset.ixChartTheme = theme
+    container.dataset.ixChartTooltip = className
     if (!tooltip?.isConnected) {
       tooltip = container.ownerDocument.querySelector<HTMLElement>(`.${className}`)
     }

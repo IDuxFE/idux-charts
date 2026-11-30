@@ -229,7 +229,7 @@ describe('category bar rendering boundaries', () => {
     }
   })
 
-  it('places multi-column tooltips inside the viewport and formats values and missing reasons', () => {
+  it('delegates multi-column placement to core and formats values and missing reasons', () => {
     const series = Array.from({ length: 11 }, (_, index) => ({
       name: `Series ${index}`,
       data: [index],
@@ -240,17 +240,10 @@ describe('category bar rendering boundaries', () => {
     })
     const tooltip = convertArray(option.tooltip)[0]!
     expect(tooltip).toMatchObject({
-      enterable: true,
       extraCssText: '--ix-chart-tooltip-columns-max-width: 576px;color:red;',
     })
-    if (typeof tooltip.position !== 'function' || typeof tooltip.formatter !== 'function')
-      throw new Error('Expected tooltip callbacks')
-    expect(
-      tooltip.position([590, 290], {} as never, null as never, null as never, {
-        viewSize: [600, 300],
-        contentSize: [200, 100],
-      }),
-    ).toEqual([400, 130])
+    expect(tooltip.position).toBeUndefined()
+    if (typeof tooltip.formatter !== 'function') throw new Error('Expected tooltip formatter')
     const tip = tooltip.formatter(
       [
         { seriesType: 'bar', seriesName: 'Series 0', data: 0, dataIndex: 0, name: 'A' },

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, test, hoverCategory } from './helpers'
+import { chartTooltip, expect, test, hoverCategory } from './helpers'
 
 for (const width of [1440, 768, 390]) {
   test(`theme control follows system and persists manual choice at ${width}px`, async ({
@@ -254,7 +254,7 @@ for (const [kind, title] of [
       chart.locator('svg'),
       chart.locator('svg text').filter({ hasText: kind === 'bar' ? /^微信网页$/ : /^07-03$/ }),
     )
-    const tooltip = chart.locator('.charts-tooltips')
+    const tooltip = await chartTooltip(chart, '.charts-tooltips')
     await expect(tooltip).toBeVisible()
     await expect(tooltip.locator('..')).toHaveCSS('background-color', 'rgb(10, 12, 15)')
     await expect(tooltip.locator('.charts-tooltips-title')).toHaveCSS('color', 'rgb(244, 248, 255)')

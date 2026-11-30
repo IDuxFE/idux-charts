@@ -42,3 +42,5 @@ ResizeObserver 将多次通知合并到下一帧，确认仍是当前实例且�
 新增控制项时同步选项分流与公开类型，检查其更新是否应复用实例。新增事件或观察器时同时确定重建和卸载路径。Vue 2 / 3 的 attrs、listeners 和插槽 VNode 结构不同，不能只用一端测试推断另一端。
 
 回归入口为[基础组件测试](../../packages/core/components/__tests__/Chart.spec.ts)、[生命周期测试](../../packages/core/composables/__tests__/lifecycle.spec.ts)、[useChart 测试](../../packages/core/composables/__tests__/useChart.spec.ts)和[打包消费矩阵](../../scripts/test-declarations.mjs)。重点保护失败初始化、条件插槽、控制项更新、主题恢复、重复绑定和卸载清理。
+
+[tooltipLayout.ts](../../packages/core/composables/tooltipLayout.ts)管理未显式指定位置的 HTML Tooltip：稳定的 viewport 浮层脱离卡片裁切，坐标从图表转换到可见区域并避让，内容超出时限宽限高滚动。元素全屏切换时移动同一个浮层宿主以保持 ECharts 缓存坐标容器有效；外部滚动或窗口缩放时隐藏旧提示。显式原生位置配置和 richText 保留调用方行为，实例销毁或初始化失败时移除浮层与全局监听器。

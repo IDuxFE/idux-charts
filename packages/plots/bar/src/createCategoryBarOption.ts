@@ -411,15 +411,6 @@ export function createCategoryBarOption(
     tooltip: mergePlotOptions<NonNullable<ChartProps['tooltip']>>(
       {
         trigger: 'axis',
-        ...(multiColumnTooltip
-          ? {
-              enterable: true,
-              position: (point, _params, _dom, _rect, { viewSize, contentSize }) => [
-                Math.min(point[0]! + 12, Math.max(0, viewSize[0] - contentSize[0])),
-                Math.min(point[1]! + 12, viewSize[1] - legendBottom - contentSize[1] - 4),
-              ],
-            }
-          : {}),
         axisPointer: {
           type: 'line',
           z: backgroundZ,

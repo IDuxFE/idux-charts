@@ -68,8 +68,12 @@ export function wordCloudTests(test, expect) {
       const section = page.locator(`[data-shape="${shape}"]`)
       const label = section.locator('svg text').filter({ hasText: /^Analysis$/ })
       await label.click()
-      await expect(section.locator('.charts-tooltips-title')).toHaveText('Analysis')
-      await expect(section.locator('.charts-tooltips-item-value')).toHaveText('100')
+      const owner = await section
+        .locator('[_echarts_instance_]')
+        .getAttribute('data-ix-chart-tooltip')
+      const tooltip = page.locator(`.${owner}`)
+      await expect(tooltip.locator('.charts-tooltips-title')).toHaveText('Analysis')
+      await expect(tooltip.locator('.charts-tooltips-item-value')).toHaveText('100')
       await section
         .locator('svg text')
         .filter({ hasText: /^High$/ })

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, reactive } from 'vue'
 
 vi.mock('vue-demi', async () => ({ ...(await vi.importActual<any>('vue')), isVue2: true }))
-vi.mock('echarts/core', () => ({ init: vi.fn(), use: vi.fn() }))
+vi.mock('echarts/core', () => ({ init: vi.fn(), use: vi.fn(), version: '6.1.0' }))
 vi.mock('../useResizeObserver', () => ({ useResizeObserver: vi.fn() }))
 
 import { init } from 'echarts/core'
