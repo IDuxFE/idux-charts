@@ -243,7 +243,9 @@ jobs:
           # Preserve a nonzero result if either command fails.
           status=0
           for vue in vue2 vue3; do
-            pnpm --dir "playgrounds/$vue" exec playwright test visual.spec.js || status=1
+            # Direct Node execution avoids pnpm 11 auto-installing a consumer
+            # whose tarballs/node_modules are intentionally absent in this job.
+            (cd "playgrounds/$vue" && node ../../node_modules/@playwright/test/cli.js test visual.spec.js) || status=1
           done
           exit "$status"
       - name: Upload Playground visual coverage
