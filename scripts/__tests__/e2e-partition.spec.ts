@@ -168,3 +168,17 @@ test('uses measured fallbacks for unseen browsers and new cases, and rejects inv
     createDurationEstimator({ version: 1, tests: { [caseId(cases[0])]: { chromium: 0 } } }),
   ).toThrow('positive')
 })
+
+test('applies audited browser calibration to measured and fallback estimates', () => {
+  const timings = {
+    version: 1,
+    tests: { [caseId(cases[0])]: { firefox: 1000 } },
+    calibration: { factors: { firefox: 1.5 } },
+  }
+  const estimate = createDurationEstimator(timings)
+  expect(estimate(cases[0], 'firefox')).toBe(1500)
+  expect(estimate({ file: 'new.spec.ts', titlePath: ['new'] }, 'firefox')).toBe(1500)
+  expect(() =>
+    createDurationEstimator({ ...timings, calibration: { factors: { firefox: 0 } } }),
+  ).toThrow('calibration')
+})

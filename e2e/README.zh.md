@@ -51,14 +51,14 @@ Linux 的 browser-build 任务统一构建站点和 fixture，随后 WebKit、Fi
 
 缺少某浏览器记录时，使用同一用例的中位数并按已测浏览器系数调整；新用例依次使用同文件／同浏览器和全套件中位数，无历史时按 1 秒估算。执行前核对实际 `--test-list` 选择；回执包含耗时快照摘要、完整分配和预计负载。最终门禁要求五份回执齐全、无遗漏和重复，并用相同快照重新计算分配计划。实际报告才是实测耗时依据，估算均衡不保证实际执行等长。单次完整三浏览器回归仍使用 `pnpm test:e2e:full`。
 
-从已下载的主套件 `test-results/results.json` 报告显式刷新耗时（每片一份，不包含独立的 CJK 专项报告）：
+从已下载的主套件报告产物显式刷新耗时，每片一份，并保留 `test-results/results.json` 和 `ci-plan` 回执：
 
 ```sh
 node scripts/e2e-update-timings.mjs /tmp/downloaded-browser-reports
 pnpm exec oxfmt e2e/timings.json --write
 ```
 
-更新脚本仅对成功首轮耗时取中位数，排除重试、失败及跳过记录，并保留 CI run／commit 来源。浏览器或用例变更后应在 PR 中评审刷新；CI 只读取版本控制中的快照，不依赖可变的外部耗时数据。`IDUX_E2E_SEED` 可复现分配。
+更新脚本仅对成功首轮耗时取中位数，排除重试、失败及跳过记录，并保留 CI run／commit 来源。再用最近两次经回执证明目录完整的浏览器运行，按“实际／历史估算”的中位数校准各浏览器／runner 差异；快照记录校准来源、样本数和系数，不完整下载不参与校准，独立 CJK 专项报告自动忽略。浏览器或用例变更后应在 PR 中评审刷新；CI 只读取版本控制中的快照，不依赖可变的外部耗时数据。`IDUX_E2E_SEED` 可复现分配。
 
 预构建 macOS 任务使用 [setup-browser](../.github/actions/setup-browser/action.yml)，仅在 pnpm 工作区之外安装 Playwright、pngjs、pixelmatch 和 Vite。测试／辅助代码新增外部运行时导入时，须同步 setup action 的依赖清单并在隔离目录验证。工具缓存按 Node／平台、根 manifest 和 action 隔离；浏览器缓存还包含精确 Playwright 版本和浏览器名称。命中缓存后仍由 Playwright 检查浏览器，无缓存时安装相同的精简工具。Vite 预览通过显式配置直接提供站点／fixture 产物、SPA 路由及字体，通过 `configFile: false` 跳过项目构建插件加载，缺失资源仍报错。构建和消费者任务保留正常工作区安装及脚本策略。
 
