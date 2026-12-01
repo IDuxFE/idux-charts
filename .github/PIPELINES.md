@@ -48,18 +48,22 @@ flowchart TB
 ```mermaid
 flowchart LR
     checks["checks · Ubuntu<br/>pnpm check:ci<br/>Lint / format / types / unit coverage<br/>Coverage-merge regression tests"]
-    playground["playground-tests × 2 · macOS Intel<br/>Vue 2.6 / Vue 3<br/>Build → pack → install → Chromium<br/>Runtime coverage + visual reports"]
+    playground["playground-tests × 2 · Ubuntu<br/>Vue 2.6 / Vue 3<br/>Build → pack → install → Chromium<br/>Functional tests + runtime coverage"]
+    visuals["playground-visuals · macOS Intel<br/>Vue 2 / Vue 3 prebuilt assets<br/>Reviewed Darwin screenshots"]
     build["browser-build · Ubuntu<br/>Build site + fixture once"]
     coverage["combined-coverage · Ubuntu<br/>Unit + both consumer coverages<br/>Artifact + conditional Codecov upload"]
-    browsers["browser-tests × 3 · macOS Intel<br/>WebKit / Firefox / Chromium<br/>Seeded, disjoint random thirds<br/>Reports + browser-plans receipts"]
+    browsers["browser-tests × 5 · macOS Intel<br/>WebKit / Firefox / Chromium<br/>Seeded, disjoint random fifths<br/>Reports + browser-plans receipts"]
     compat["compatibility × 5 · Ubuntu<br/>Vue 2.7.16 / 3.5.44 × ECharts 5.4.3 / 6.1.0<br/>Vue 2.6.14 + ECharts 6.1.0<br/>Packed declarations + Chromium runtime"]
     smoke["pages-smoke × 2 · Ubuntu<br/>/ + charts.idux.site<br/>/idux-charts/<br/>Production-site Chromium smoke tests"]
-    gate["ci · CI result · Ubuntu<br/>if: always()<br/>Require all 7 upstream jobs to succeed<br/>Verify complete, non-overlapping assignments"]
+    gate["ci · CI result · Ubuntu<br/>if: always()<br/>Require all 8 upstream jobs to succeed<br/>Verify complete, non-overlapping assignments"]
 
     checks -->|"unit-coverage"| coverage
     playground -->|"playground-coverage × 2"| coverage
     build -->|"browser-build"| browsers
     checks --> gate
+    playground -->|"prebuilt visual assets"| visuals
+    visuals -->|"visual coverage"| coverage
+    visuals --> gate
     playground --> gate
     build --> gate
     coverage --> gate
@@ -68,9 +72,10 @@ flowchart LR
     smoke --> gate
 ```
 
-- Independent roots run in parallel. `CI result` directly requires all seven upstream job IDs and every matrix child to succeed, then verifies complete, non-overlapping browser assignments.
-- Browser cases are randomly partitioned across three browsers using the run ID seed. Each case is assigned to one browser; `pnpm test:e2e:full` runs every case in every browser.
-- Combined code coverage merges unit coverage and both Playground consumers. Browser assignment receipts are separate from code coverage.
+- Independent roots run in parallel. `CI result` directly requires all eight upstream job IDs and every matrix child to succeed, then verifies complete, non-overlapping browser assignments.
+- Browser cases are randomly split into five partitions with counts differing by at most one using the run ID seed: two WebKit, two Firefox and one Chromium. Each case is assigned to one browser; `pnpm test:e2e:full` runs every case in every browser.
+- Playground functional tests run on Ubuntu. `playground-visuals` downloads the same instrumented builds and checks the existing Darwin baselines on macOS; it does not rebuild the consumers. This job shares runner capacity with the five main partitions, so five-way execution is not guaranteed.
+- Combined code coverage waits for unit tests, Playground functional tests and Playground visual tests, then merges their counters. Browser assignment receipts verify test selection separately from code coverage.
 - Matrices use `fail-fast: false`. Superseded PR / feature runs may be cancelled; main validation is independent per SHA. Reports and artifacts are retained for seven days.
 
 ## Release and deployment

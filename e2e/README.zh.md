@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-本地完整套件会在 Chromium、Firefox 和 WebKit 中分别运行所有用例。CI 将完整用例目录随机分成数量均衡的三组，每个浏览器执行一组，因此每次 CI 中每个用例只运行一次。新工作流运行会改变分配；重跑同一次工作流沿用原随机种子，便于复现。
+本地完整套件会在 Chromium、Firefox 和 WebKit 中分别运行所有用例。CI 将完整用例目录随机分成数量均衡的五组，WebKit、Firefox 各执行两组，Chromium 执行一组，因此每次 CI 中每个用例只运行一次。新工作流运行会改变分配；重跑同一次工作流沿用原随机种子，便于复现。
 
 Chromium 任务还会固定执行中文上方标签的视觉回归，使用独立输出目录，保留随机分组的结果及执行回执。
 
@@ -45,9 +45,9 @@ Chromium 任务还会固定执行中文上方标签的视觉回归，使用独�
 
 ## CI 与报告
 
-Linux 的 browser-build 任务统一构建站点和 fixture，随后 WebKit、Firefox、Chromium 在同一个 macOS 矩阵中复用这些生产产物。环境准备、产物下载、浏览器安装、测试执行是独立步骤，可分别比较耗时。不设置 `max-parallel`；实际启动时间由 GitHub runner 容量决定。三个浏览器任务加两个 Playground 任务需要五个 macOS 槽位才能同时执行，其他工作流运行也可能争用这些资源。
+Linux 的 browser-build 任务统一构建站点和 fixture，随后 WebKit、Firefox、Chromium 在同一个 macOS 矩阵中复用这些生产产物。环境准备、产物下载、浏览器安装、测试执行是独立步骤，可分别比较耗时。不设置 `max-parallel`；实际启动时间由 GitHub runner 容量决定。五个主分片需要五个 macOS 槽位才能同时执行。Playground 功能测试在 Ubuntu 运行，但其独立的 macOS 视觉任务和其他工作流会共用这些额度，因此不保证五片同时启动。任务依赖见[流水线地图](../.github/PIPELINES.zh.md#ci-任务依赖)。
 
-`scripts/e2e-ci.mjs` 收集真实 Playwright 用例目录，以工作流 run ID 和完整用例身份计算哈希，再将打乱后的用例轮流分给三个浏览器，数量最多相差 1。运行前会核对 Playwright 实际的 `--test-list` 选择是否与计划一致，防止模糊标题造成遗漏或重复。随机种子、完整分配及各浏览器的选中列表会保存在报告产物的 `test-results/ci-plan/` 下。最终 CI 门禁比较三个回执，验证覆盖完整、无重叠且数量均衡。用 `IDUX_E2E_SEED` 可以复现某次分配。这种随机策略通过多轮运行提供跨浏览器覆盖；单次完整的三浏览器回归请使用全量命令。
+`scripts/e2e-ci.mjs` 收集真实 Playwright 用例目录，以工作流 run ID 和完整用例身份计算哈希，再将打乱后的用例轮流分给五个分片，数量最多相差 1，但不按耗时均衡。运行前会核对 Playwright 实际的 `--test-list` 选择是否与计划一致，防止模糊标题造成遗漏或重复。随机种子、完整分配及各分片的选中列表会保存在报告产物的 `test-results/ci-plan/` 下。最终 CI 门禁比较五个回执，验证覆盖完整、无重叠且数量均衡。用 `IDUX_E2E_SEED` 可以复现某次分配。这种随机策略通过多轮运行提供跨浏览器覆盖；单次完整的三浏览器回归请使用全量命令。
 
 `IDUX_E2E_PREBUILT=1` 用于本地重复检查时复用显式构建的产物。`IDUX_E2E_TARGET=site` 可在部署冒烟任务中跳过不用的 fixture 服务；`fixture` 则在只测试 fixture 时跳过站点服务。该变量只选择启动哪些服务，不筛选测试。未设置这些变量时，本地命令仍会构建两套产物。
 
@@ -94,12 +94,14 @@ IDUX_E2E_PREBUILT=1 pnpm test:e2e
 
 部署构建和预览应使用匹配的 `SITE_BASE`、`SITE_DOMAIN`；不能把根路径构建产物复用于子路径冒烟测试。运行结束后，无论成功、失败或中断，都应只关闭本次启动的浏览器和预览服务，并复查其子进程已退出。
 
-复现一组 CI 浏览器分配，三个浏览器必须使用相同种子：
+复现一组 CI 浏览器分配，五个分片必须使用相同种子：
 
 ```sh
-IDUX_E2E_SEED=12345 pnpm test:e2e:ci webkit
-IDUX_E2E_SEED=12345 pnpm test:e2e:ci firefox
-IDUX_E2E_SEED=12345 pnpm test:e2e:ci chromium
+IDUX_E2E_SEED=12345 pnpm test:e2e:ci webkit-1
+IDUX_E2E_SEED=12345 pnpm test:e2e:ci webkit-2
+IDUX_E2E_SEED=12345 pnpm test:e2e:ci firefox-1
+IDUX_E2E_SEED=12345 pnpm test:e2e:ci firefox-2
+IDUX_E2E_SEED=12345 pnpm test:e2e:ci chromium-1
 ```
 
 添加 `--plan-only` 可仅检查并验证分配，不启动浏览器。

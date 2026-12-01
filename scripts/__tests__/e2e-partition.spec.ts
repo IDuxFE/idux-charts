@@ -4,9 +4,10 @@
  * Entry: Vitest / check:ci; uses synthetic cases, not the changing live E2E catalogue.
  * Protect reproducibility, browser-independent case identities and bounded count skew.
  */
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import {
-  browsers,
+  partitions,
   caseId,
   collectCases,
   partitionCases,
@@ -19,12 +20,12 @@ const cases = Array.from({ length: 254 }, (_, index) => ({
   titlePath: ['交互行为', `scenario ${index}`],
 }))
 
-test('assigns the complete catalogue exactly once with balanced browser counts', () => {
+test('assigns the complete catalogue exactly once with balanced partition counts', () => {
   const assignments = partitionCases(cases, 'run-123')
   const selected = Object.values(assignments).flat()
   expect(selected.map(caseId).sort()).toEqual(cases.map(caseId).sort())
   expect(new Set(selected.map(caseId)).size).toBe(254)
-  expect(browsers.map(browser => assignments[browser].length)).toEqual([85, 85, 84])
+  expect(partitions.map(({ id }) => assignments[id].length)).toEqual([51, 51, 51, 51, 50])
 })
 
 test('reproduces a seed independently of collection order and changes assignments for new runs', () => {
@@ -68,23 +69,48 @@ test('verifies receipts from all browser jobs and rejects inconsistent or incomp
     total: cases.length,
     assignments: partitionCases(cases, 'run-123'),
   }
-  const receipts = Object.fromEntries(browsers.map(browser => [browser, structuredClone(plan)]))
-  expect(verifyPlans(receipts)).toEqual({ seed: 'run-123', total: 254, counts: [85, 85, 84] })
-  receipts.firefox.seed = 'different-run'
+  const receipts = Object.fromEntries(partitions.map(({ id }) => [id, structuredClone(plan)]))
+  expect(verifyPlans(receipts)).toEqual({
+    seed: 'run-123',
+    total: 254,
+    counts: [51, 51, 51, 51, 50],
+  })
+  receipts['firefox-1'].seed = 'different-run'
   expect(() => verifyPlans(receipts)).toThrow('disagreed')
   const duplicate = structuredClone(plan)
-  duplicate.assignments.webkit[0] = duplicate.assignments.firefox[0]
+  duplicate.assignments['webkit-1'][0] = duplicate.assignments['firefox-1'][0]
   expect(() =>
-    verifyPlans(Object.fromEntries(browsers.map(browser => [browser, duplicate]))),
+    verifyPlans(Object.fromEntries(partitions.map(({ id }) => [id, duplicate]))),
   ).toThrow('duplicated')
 })
 
 test('rejects empty or uneven receipts even when all browser jobs agree', () => {
-  const receipts = (plan: object) => Object.fromEntries(browsers.map(browser => [browser, plan]))
+  const receipts = (plan: object) => Object.fromEntries(partitions.map(({ id }) => [id, plan]))
   expect(() => verifyPlans(receipts({ seed: 'empty', total: 0, assignments: {} }))).toThrow('empty')
   const assignments = partitionCases(cases, 'run-123')
-  assignments.firefox.push(...assignments.webkit.splice(0, 20))
+  assignments['firefox-1'].push(...assignments['webkit-1'].splice(0, 20))
   expect(() =>
     verifyPlans(receipts({ seed: 'run-123', total: cases.length, assignments })),
   ).toThrow('Unbalanced')
+})
+
+// A matrix/runner mismatch can install one browser but execute another, or leave
+// a partition unscheduled. Check the workflow's actual pairings against the runner.
+test('keeps the workflow matrix aligned with every partition and its browser', () => {
+  const workflow = readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8')
+  const matrix = [...workflow.matchAll(/- partition: (\S+)\s+browser: (\S+)/g)].map(
+    ([, id, browser]) => ({ id, browser }),
+  )
+  expect(matrix).toEqual(partitions)
+})
+
+test('requires receipts from both partitions of repeated browsers', () => {
+  const plan = {
+    seed: 'run-123',
+    total: cases.length,
+    assignments: partitionCases(cases, 'run-123'),
+  }
+  const receipts = Object.fromEntries(partitions.map(({ id }) => [id, plan]))
+  delete receipts['webkit-2']
+  expect(() => verifyPlans(receipts)).toThrow('disagreed')
 })

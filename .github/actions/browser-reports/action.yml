@@ -1,13 +1,14 @@
 # Shared diagnostics for each browser partition, called even after test failure.
 # Keep report artifacts distinct from small partition receipts used by final CI result.
 # Report names include attempt IDs; receipts overwrite within a run for rerun consistency.
+# Use partition IDs, not browser names: WebKit and Firefox each have two jobs.
 # A receipt is mandatory: missing assignments must fail the final coverage verification.
 
 name: Report browser partition
 description: Summarize tests and retain reports and complete partition receipts
 inputs:
-  browser:
-    description: Playwright browser project
+  partition:
+    description: Unique E2E partition ID
     required: true
 runs:
   using: composite
@@ -20,7 +21,7 @@ runs:
       if: ${{ !cancelled() }}
       uses: actions/upload-artifact@v7
       with:
-        name: browser-reports-${{ inputs.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
+        name: browser-reports-${{ inputs.partition }}-${{ github.run_id }}-${{ github.run_attempt }}
         path: |
           playwright-report/
           test-results/
@@ -30,8 +31,10 @@ runs:
       if: ${{ !cancelled() }}
       uses: actions/upload-artifact@v7
       with:
-        name: browser-plans-${{ inputs.browser }}
+        name: browser-plans-${{ inputs.partition }}
         path: test-results/ci-plan/
+        # Reruns keep the run seed; replace this partition's old receipt while
+        # preserving receipts from partitions that were not rerun.
         overwrite: true
         retention-days: 7
         if-no-files-found: error
