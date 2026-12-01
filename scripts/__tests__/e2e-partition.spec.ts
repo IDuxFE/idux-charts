@@ -11,6 +11,8 @@ import {
   caseId,
   collectCases,
   partitionCases,
+  createPlan,
+  createDurationEstimator,
   testList,
   verifyPlans,
 } from '../e2e-partition.mjs'
@@ -25,7 +27,7 @@ test('assigns the complete catalogue exactly once with balanced partition counts
   const selected = Object.values(assignments).flat()
   expect(selected.map(caseId).sort()).toEqual(cases.map(caseId).sort())
   expect(new Set(selected.map(caseId)).size).toBe(254)
-  expect(partitions.map(({ id }) => assignments[id].length)).toEqual([51, 51, 51, 51, 50])
+  expect(partitions.map(({ id }) => assignments[id].length).sort()).toEqual([50, 51, 51, 51, 51])
 })
 
 test('reproduces a seed independently of collection order and changes assignments for new runs', () => {
@@ -64,17 +66,9 @@ test('rejects incomplete collection and duplicate test identities instead of los
 })
 
 test('verifies receipts from all browser jobs and rejects inconsistent or incomplete coverage', () => {
-  const plan = {
-    seed: 'run-123',
-    total: cases.length,
-    assignments: partitionCases(cases, 'run-123'),
-  }
+  const plan = createPlan(cases, 'run-123')
   const receipts = Object.fromEntries(partitions.map(({ id }) => [id, structuredClone(plan)]))
-  expect(verifyPlans(receipts)).toEqual({
-    seed: 'run-123',
-    total: 254,
-    counts: [51, 51, 51, 51, 50],
-  })
+  expect(verifyPlans(receipts)).toMatchObject({ seed: 'run-123', total: 254 })
   receipts['firefox-1'].seed = 'different-run'
   expect(() => verifyPlans(receipts)).toThrow('disagreed')
   const duplicate = structuredClone(plan)
@@ -84,14 +78,12 @@ test('verifies receipts from all browser jobs and rejects inconsistent or incomp
   ).toThrow('duplicated')
 })
 
-test('rejects empty or uneven receipts even when all browser jobs agree', () => {
+test('rejects empty or tampered plans even when all browser jobs agree', () => {
   const receipts = (plan: object) => Object.fromEntries(partitions.map(({ id }) => [id, plan]))
   expect(() => verifyPlans(receipts({ seed: 'empty', total: 0, assignments: {} }))).toThrow('empty')
-  const assignments = partitionCases(cases, 'run-123')
-  assignments['firefox-1'].push(...assignments['webkit-1'].splice(0, 20))
-  expect(() =>
-    verifyPlans(receipts({ seed: 'run-123', total: cases.length, assignments })),
-  ).toThrow('Unbalanced')
+  const plan = createPlan(cases, 'run-123')
+  plan.assignments['firefox-1'].push(...plan.assignments['webkit-1'].splice(0, 20))
+  expect(() => verifyPlans(receipts(plan))).toThrow('duration-balanced plan')
 })
 
 // A matrix/runner mismatch can install one browser but execute another, or leave
@@ -105,12 +97,74 @@ test('keeps the workflow matrix aligned with every partition and its browser', (
 })
 
 test('requires receipts from both partitions of repeated browsers', () => {
-  const plan = {
-    seed: 'run-123',
-    total: cases.length,
-    assignments: partitionCases(cases, 'run-123'),
-  }
+  const plan = createPlan(cases, 'run-123')
   const receipts = Object.fromEntries(partitions.map(({ id }) => [id, plan]))
   delete receipts['webkit-2']
   expect(() => verifyPlans(receipts)).toThrow('disagreed')
+})
+
+// Equal case counts can hide a long tail. Heavy cases must occupy different jobs.
+test('balances historical duration instead of requiring equal case counts', () => {
+  const catalogue = cases.slice(0, 54)
+  const timings = {
+    version: 1,
+    tests: Object.fromEntries(
+      catalogue.map((test, index) => [
+        caseId(test),
+        Object.fromEntries(
+          ['webkit', 'firefox', 'chromium'].map(browser => [browser, index < 4 ? 100_000 : 1000]),
+        ),
+      ]),
+    ),
+  }
+  const plan = createPlan(catalogue, 'weighted-run', timings)
+  expect(Object.values(plan.assignments).flat().map(caseId).sort()).toEqual(
+    catalogue.map(caseId).sort(),
+  )
+  const heavy = new Set(catalogue.slice(0, 4).map(caseId))
+  expect(
+    Object.values(plan.assignments).every(
+      group => group.filter(test => heavy.has(caseId(test))).length <= 1,
+    ),
+  ).toBe(true)
+  expect(Math.max(...Object.values(plan.estimatedMs))).toBe(100_000)
+  expect(createPlan([...catalogue].reverse(), 'weighted-run', timings)).toEqual(plan)
+  const receipts = Object.fromEntries(partitions.map(({ id }) => [id, plan]))
+  expect(verifyPlans(receipts, timings).total).toBe(54)
+  expect(() => verifyPlans(receipts)).toThrow('duration-balanced plan')
+})
+
+test('accounts for browser-specific duration and rotates seeded ties', () => {
+  const catalogue = cases.slice(0, 100)
+  const timings = {
+    version: 1,
+    tests: Object.fromEntries(
+      catalogue.map(test => [caseId(test), { webkit: 800, firefox: 400, chromium: 200 }]),
+    ),
+  }
+  const plan = createPlan(catalogue, 'browser-cost', timings)
+  const loads = Object.values(plan.estimatedMs) as number[]
+  expect(Math.max(...loads) - Math.min(...loads)).toBeLessThanOrEqual(800)
+  expect(plan.assignments['chromium-1'].length).toBeGreaterThan(plan.assignments['webkit-1'].length)
+  expect(createPlan(catalogue, 'different-seed', timings).assignments).not.toEqual(plan.assignments)
+})
+
+test('uses measured fallbacks for unseen browsers and new cases, and rejects invalid samples', () => {
+  const timings = {
+    version: 1,
+    tests: {
+      [caseId(cases[0])]: { firefox: 1000, webkit: 2000 },
+      [caseId(cases[1])]: { firefox: 2000 },
+    },
+  }
+  const estimate = createDurationEstimator(timings)
+  expect(estimate(cases[0], 'firefox')).toBe(1000)
+  expect(estimate(cases[0], 'chromium')).toBe(1500)
+  expect(estimate({ ...cases[0], titlePath: ['new'] }, 'webkit')).toBe(2000)
+  expect(estimate({ file: 'new.spec.ts', titlePath: ['new'] }, 'firefox')).toBe(1500)
+  expect(createDurationEstimator()(cases[0], 'chromium')).toBe(1000)
+  expect(() => createDurationEstimator({ version: 2, tests: {} })).toThrow('snapshot')
+  expect(() =>
+    createDurationEstimator({ version: 1, tests: { [caseId(cases[0])]: { chromium: 0 } } }),
+  ).toThrow('positive')
 })
