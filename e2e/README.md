@@ -113,7 +113,7 @@ of truth for measured duration; a balanced estimate does not guarantee equal run
 Use `pnpm test:e2e:full` for complete three-browser coverage in a single run.
 
 Refresh timings explicitly from downloaded main-suite `test-results/results.json`
-reports (one artifact per partition, without the separate CJK report):
+report artifacts, including their `ci-plan` receipts (one artifact per partition):
 
 ```sh
 node scripts/e2e-update-timings.mjs /tmp/downloaded-browser-reports
@@ -121,7 +121,10 @@ pnpm exec oxfmt e2e/timings.json --write
 ```
 
 The updater stores medians of successful first attempts and CI run/commit sources;
-it excludes retries, failed attempts and skipped tests. Review the snapshot in a
+it excludes retries, failed attempts and skipped tests. Median actual/history ratios
+from the latest two receipt-verified complete browser runs calibrate engine/runner
+drift. Calibration sources, sample counts and factors are stored in the snapshot;
+incomplete downloads cannot calibrate it. The separate CJK report is ignored. Review the snapshot in a
 PR, particularly when browser versions or tests change. CI reads only the checked-in
 snapshot, never mutable external timing data. `IDUX_E2E_SEED` reproduces a plan.
 

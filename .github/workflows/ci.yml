@@ -57,7 +57,9 @@ jobs:
           if-no-files-found: error
 
   # All browsers consume the same build and select disjoint cases from one run seed.
-  # Historical per-case/browser medians balance estimated time across five jobs.
+  # Historical per-case/browser medians plus audited browser calibration balance
+  # estimated time across five jobs. Refresh the snapshot explicitly with complete
+  # reports/receipts; see e2e/README.md.
   # The reviewed snapshot is fixed by this checkout, so retries reproduce the plan.
   # WebKit/Firefox get two jobs each,
   # Chromium gets one plus the deterministic CJK regression below. Each browser

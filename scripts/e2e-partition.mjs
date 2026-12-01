@@ -80,14 +80,18 @@ export function createDurationEstimator(timings = emptyTimings) {
     }
     files.set(identity[0], file)
   }
+  const factors = timings.calibration?.factors ?? {}
+  if (Object.values(factors).some(value => !Number.isFinite(value) || value <= 0))
+    throw new Error('Expected positive finite browser calibration factors')
   return (test, browser) => {
     const sample = timings.tests[caseId(test)]
-    if (sample?.[browser]) return sample[browser]
+    const calibrate = duration => Math.max(1, Math.round(duration * (factors[browser] ?? 1)))
+    if (sample?.[browser]) return calibrate(sample[browser])
     const scale = ratios[browser]?.length ? median(ratios[browser]) : 1
-    if (sample) return Math.max(1, Math.round(median(Object.values(sample)) * scale))
+    if (sample) return calibrate(median(Object.values(sample)) * scale)
     const file = files.get(test.file)
     const fallback = file?.[browser] ?? suite[browser] ?? Object.values(suite).flat()
-    return fallback.length ? Math.max(1, Math.round(median(fallback))) : 1000
+    return calibrate(fallback.length ? median(fallback) : 1000)
   }
 }
 
