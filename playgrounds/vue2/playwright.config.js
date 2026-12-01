@@ -26,7 +26,12 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: `${process.env.IDUX_PLAYGROUND_PREBUILT === '1' ? '' : 'pnpm build && '}pnpm preview --port 5182 --strictPort`,
+    // Prebuilt CI has no consumer dependencies/tarballs. Avoid pnpm here:
+    // pnpm 11 would auto-install the consumer before running its preview script.
+    command:
+      process.env.IDUX_PLAYGROUND_PREBUILT === '1'
+        ? 'node ../../node_modules/vite/bin/vite.js preview --port 5182 --strictPort'
+        : 'pnpm build && pnpm preview --port 5182 --strictPort',
     url: 'http://127.0.0.1:5182',
     reuseExistingServer: false,
   },
