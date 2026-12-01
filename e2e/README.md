@@ -2,11 +2,10 @@
 
 English | [简体中文](README.zh.md)
 
-The full local suite runs every case in Chromium, Firefox and WebKit. CI randomly
-partitions the complete catalogue into five sets with balanced case counts:
-two WebKit, two Firefox and one Chromium. Each case runs in one partition per CI run.
-A new workflow run changes
-the assignment; rerunning the same workflow keeps its seed for reproduction.
+The full local suite runs every case in Chromium, Firefox and WebKit. CI uses
+five disjoint partitions (two WebKit, two Firefox and one Chromium), balancing
+estimated duration rather than case count. Each case runs in one partition.
+The run ID breaks scheduling ties reproducibly; reruns retain the same plan.
 The Chromium job additionally runs the CJK above-label visual regression on every run, using separate output so partition receipts remain intact.
 
 A single CI run therefore does not check every case in every browser. Keep the
@@ -98,16 +97,43 @@ tests run on Ubuntu, but their separate macOS visual job and other workflow runs
 share capacity with these partitions. Five partitions do not guarantee five
 simultaneous starts. See [the pipeline map](../.github/PIPELINES.md#ci-dependencies).
 
-`scripts/e2e-ci.mjs` collects the real Playwright catalogue, hashes each complete
-case identity with the workflow run ID, and deals the shuffled cases across the
-five partitions. Counts differ by at most one; execution time is not balanced. It checks Playwright's actual
-`--test-list` selection against the plan before running, preventing ambiguous
-titles from dropping or duplicating cases. Seed, complete assignments and each
-partition's selected list are retained under `test-results/ci-plan/` in the report
-artifacts. The final CI gate compares all five receipts and verifies complete,
-non-overlapping coverage and balanced counts. `IDUX_E2E_SEED` reproduces a particular assignment. This random strategy
-provides cross-browser coverage over multiple runs; use the full command for a
-complete three-browser regression in one run.
+`scripts/e2e-ci.mjs` collects the real Playwright catalogue and uses the committed
+[`timings.json`](timings.json) snapshot to estimate each case's browser duration.
+Longest cases are assigned first to the least-loaded partition. Seeded tie
+breaking varies browser assignments across runs while retaining reproducibility.
+Case counts may differ. Estimates exclude runner setup, scheduling and future retries.
+Missing browser samples use the case median with a measured browser factor;
+new cases use same-file/browser medians, then suite medians (1s without history).
+
+Before execution, the runner verifies Playwright's actual `--test-list` selection.
+Receipts include the timing snapshot digest, complete assignment and estimated
+loads. The final gate requires all five receipts, rejects omissions/duplicates,
+and recomputes the plan from the same snapshot. Actual reports remain the source
+of truth for measured duration; a balanced estimate does not guarantee equal runtime.
+Use `pnpm test:e2e:full` for complete three-browser coverage in a single run.
+
+Refresh timings explicitly from downloaded main-suite `test-results/results.json`
+reports (one artifact per partition, without the separate CJK report):
+
+```sh
+node scripts/e2e-update-timings.mjs /tmp/downloaded-browser-reports
+pnpm exec oxfmt e2e/timings.json --write
+```
+
+The updater stores medians of successful first attempts and CI run/commit sources;
+it excludes retries, failed attempts and skipped tests. Review the snapshot in a
+PR, particularly when browser versions or tests change. CI reads only the checked-in
+snapshot, never mutable external timing data. `IDUX_E2E_SEED` reproduces a plan.
+
+Prebuilt macOS jobs use [setup-browser](../.github/actions/setup-browser/action.yml):
+only Playwright, pngjs, pixelmatch and Vite are installed outside the pnpm workspaces.
+New external imports in tests/helpers must be added to the setup action and
+verified in an isolated checkout. The tool cache is keyed by Node/platform, the root manifest and the action; browser
+caches additionally use the exact Playwright version and browser name. Playwright
+still validates the restored browser. Cold caches install the same minimal tools.
+Vite preview serves existing site/fixture assets, SPA routes and fonts with
+`configFile: false`, so project build plugins are never loaded. Missing assets remain errors. Normal build/consumer
+jobs retain their workspace installs and install scripts.
 
 `IDUX_E2E_PREBUILT=1` reuses explicitly built assets for local repeated checks.
 `IDUX_E2E_TARGET=site` skips the unused fixture server for deployment smoke jobs;

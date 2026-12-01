@@ -76,7 +76,7 @@ PLAYWRIGHT_DOWNLOAD_HOST=https://registry.npmmirror.com/-/binary/playwright pnpm
 CI 按平台分工：
 
 - `playground-tests` 在 Ubuntu 分别构建、安装打包消费者，执行除深浅主题两个视觉用例之外的全部测试，上传插桩后的 `dist/` 与功能测试覆盖率。
-- `playground-visuals` 在 macOS 下载两套构建产物，分别执行 `visual.spec.js`。`IDUX_PLAYGROUND_PREBUILT=1` 跳过重建，仅适用于明确提供了新消费者产物的场景。预构建路径直接调用根工作区的 Playwright/Vite，避免 pnpm 在缺少 tarball 和依赖的消费者目录中自动安装。该任务收集视觉测试覆盖率和报告，任一应用失败都会导致任务失败。
+- `playground-visuals` 在 macOS 下载两套构建产物，分别执行 `visual.spec.js`。`IDUX_PLAYGROUND_PREBUILT=1` 跳过重建，仅适用于明确提供了新消费者产物的场景。预构建路径直接调用根目录关联的独立 Playwright 运行环境和 显式配置的 Vite 预览，避免 pnpm 在缺少 tarball 和依赖的消费者目录中自动安装。该任务收集视觉测试覆盖率和报告，任一应用失败都会导致任务失败。
 - `combined-coverage` 等待这两个阶段和单元测试完成，再合并计数器。视觉任务也直接纳入 `CI result`，与主 E2E 分片共用 macOS 额度。
 
 当前截图基准为 macOS（`darwin`）。迁移视觉对比到 Linux 前，须单独生成并审核 Linux 基准；不能重命名 Darwin 图片，也不能在正常 CI 中使用 `--update-snapshots`。报告与失败产物保留七天，任务依赖见[流水线地图](../.github/PIPELINES.zh.md#ci-任务依赖)。

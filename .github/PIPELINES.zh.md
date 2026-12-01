@@ -52,7 +52,7 @@ flowchart LR
     visuals["playground-visuals · macOS Intel<br/>Vue 2 / Vue 3 共享构建产物<br/>已评审的 Darwin 截图基线"]
     build["browser-build · Ubuntu<br/>统一构建站点与 fixture"]
     coverage["combined-coverage · Ubuntu<br/>合并单元与两个消费者覆盖率<br/>保留产物；按条件上传 Codecov"]
-    browsers["browser-tests × 5 · macOS Intel<br/>WebKit / Firefox / Chromium<br/>按种子随机均分，五组不重叠<br/>报告与 browser-plans 分配回执"]
+    browsers["browser-tests × 5 · macOS Intel<br/>WebKit / Firefox / Chromium<br/>按历史耗时均衡，五组不重叠<br/>报告与 browser-plans 分配回执"]
     compat["compatibility × 5 · Ubuntu<br/>Vue 2.7.16 / 3.5.44 × ECharts 5.4.3 / 6.1.0<br/>Vue 2.6.14 + ECharts 6.1.0<br/>安装包声明与 Chromium 运行时"]
     smoke["pages-smoke × 2 · Ubuntu<br/>/ + charts.idux.site<br/>/idux-charts/<br/>Chromium 生产站点冒烟测试"]
     gate["ci · CI result · Ubuntu<br/>if: always()<br/>要求全部 8 个上游任务成功<br/>验证用例分配完整且不重叠"]
@@ -73,8 +73,9 @@ flowchart LR
 ```
 
 - 无依赖入口并行运行。`CI result` 直接依赖全部八个上游 job ID，要求每个矩阵子任务成功，再验证浏览器用例分配完整且不重叠。
-- 浏览器用例以 run ID 为种子随机分成五组，WebKit、Firefox 各两组，Chromium 一组，每个用例分配给一个浏览器；`pnpm test:e2e:full` 执行全浏览器全量回归。
+- 浏览器用例按历史耗时分成五组，run ID 用于打破同耗时的排序平局，WebKit、Firefox 各两组，Chromium 一组，每个用例分配给一个浏览器；`pnpm test:e2e:full` 执行全浏览器全量回归。
 - Playground 功能测试在 Ubuntu 执行；`playground-visuals` 下载相同的插桩构建产物，在 macOS 检查现有 Darwin 基线，不重新构建消费者。该任务与五个主分片共用 runner 额度，因此不保证五片始终同时运行。
+- 预构建 macOS 任务只安装独立的 Playwright／像素对比运行环境，并使用 显式配置的 Vite 预览，避免安装完整工作区。工具与浏览器缓存按平台和版本隔离，详见 [E2E 维护](../e2e/README.zh.md#ci-与报告)。
 - 综合代码覆盖率等待单元测试、Playground 功能测试和视觉测试完成，再合并三者的计数器。浏览器分配回执用于验证用例选择，与代码覆盖率分别处理。
 - 矩阵使用 `fail-fast: false`。PR / 功能分支可取消旧运行，main 按 SHA 独立验证；报告与产物保留七天。
 
@@ -119,7 +120,7 @@ flowchart TB
 | 问题 / 变更                  | 优先查看                                                                                                                                                                    |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 触发条件、runner、矩阵、依赖 | `workflows/*.yml`；新增 CI job 时同步 `ci.needs`                                                                                                                            |
-| 安装、canvas、缓存           | [setup action](actions/setup/action.yml)、[ci-timing.mjs](../scripts/ci-timing.mjs)                                                                                         |
+| 安装、canvas、缓存           | [工作区准备](actions/setup/action.yml)、[浏览器准备](actions/setup-browser/action.yml)、[ci-timing.mjs](../scripts/ci-timing.mjs)                                           |
 | 分片遗漏、重复或缺少回执     | [分片执行](../scripts/e2e-ci.mjs)、[分配算法](../scripts/e2e-partition.mjs)、[回执验证](../scripts/e2e-verify-plans.mjs)、[报告 action](actions/browser-reports/action.yml) |
 | 覆盖率、消费者兼容性         | [覆盖率合并](../scripts/merge-coverage.mjs)、[Playground 准备](../scripts/prepare-playgrounds.mjs)、[声明测试](../scripts/test-declarations.mjs)                            |
 | npm 成功但站点未更新         | Release 派发 → Deploy documentation 构建与部署 → 平台 Pages 部署                                                                                                            |

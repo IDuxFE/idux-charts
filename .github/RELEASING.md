@@ -11,7 +11,7 @@ For published-package behavior changes, run `pnpm changelog`, select affected pa
 | Validation      | Scope                                                                                                                  |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `pnpm check:ci` | Lint, format, types, unit coverage and coverage-merge tests                                                            |
-| Browser CI      | Shared site / fixture build; random disjoint fifths on WebKit, Firefox, Chromium; Intel macOS 15                       |
+| Browser CI      | Shared site / fixture build; five disjoint duration-balanced partitions on WebKit, Firefox, Chromium; Intel macOS 15   |
 | Playgrounds     | Vue 2.6 / Vue 3 packed consumers on Ubuntu Chromium; prebuilt visual checks on macOS                                   |
 | Compatibility   | Vue 2.7.16 / 3.5.44 × ECharts 5.4.3 / 6.1.0, plus Vue 2.6.14 + ECharts 6.1.0; packed declarations and Chromium runtime |
 | Documentation   | Domain `/` and project subpath `/idux-charts/` production-site smoke tests                                             |
@@ -20,7 +20,7 @@ For published-package behavior changes, run `pnpm changelog`, select affected pa
 
 Keep Playwright pinned to the same exact version in the root and both Playgrounds. For shared site-style changes, run `pnpm exec playwright test e2e/site-layout.spec.ts e2e/visual.spec.ts` in all three browsers. Review changed dimensions and images before updating affected baselines, then rerun without `--update-snapshots`; retain existing tolerances. See [E2E maintenance](../e2e/README.md) for retries, reports and focused commands, and [performance baseline](../e2e/PERFORMANCE.md) for benchmarks.
 
-CI uses Node.js 22.14.0 and pnpm 11.8.0. Lockfiles are untracked; installs resolve declared ranges on every run. The pnpm store cache does not freeze resolution. Shared setup retains installation scripts / canvas for checks and versioning, while lightweight root installs skip them; consumer installs run their own scripts for vue-demi.
+CI uses Node.js 22.14.0 and pnpm 11.8.0. Workspace lockfiles are untracked; workspace installs resolve declared ranges on every run. Prebuilt macOS tests use a separately cached minimal browser runtime keyed by platform, Node and manifest; see [E2E maintenance](../e2e/README.md#ci-and-reports). The pnpm store cache does not freeze resolution. Shared setup retains installation scripts / canvas for checks and versioning, while lightweight root installs skip them; consumer installs run their own scripts for vue-demi.
 
 ## Upstream setup
 

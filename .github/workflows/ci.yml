@@ -57,15 +57,17 @@ jobs:
           if-no-files-found: error
 
   # All browsers consume the same build and select disjoint cases from one run seed.
-  # Five partitions balance case counts, not duration: WebKit/Firefox get two each,
+  # Historical per-case/browser medians balance estimated time across five jobs.
+  # The reviewed snapshot is fixed by this checkout, so retries reproduce the plan.
+  # WebKit/Firefox get two jobs each,
   # Chromium gets one plus the deterministic CJK regression below. Each browser
   # project remains capped at one worker; adding jobs does not raise per-runner load.
   # Keep macOS for reviewed screenshot baselines; array order is not runner priority.
   browser-tests:
-    name: Browser tests (${{ matrix.partition }}, random fifth)
+    name: Browser tests (${{ matrix.partition }}, duration balanced)
     runs-on: macos-15-intel
     needs: browser-build
-    # Include dependency setup and variable-cost random partitions in the job budget.
+    # Include dependency setup and historical duration estimates in the job budget.
     # Per-test timeouts, retries and complete-catalogue verification remain unchanged.
     timeout-minutes: 30
     strategy:
@@ -89,21 +91,19 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Setup browser workspace
-        uses: ./.github/actions/setup
+      - name: Setup browser runtime
+        uses: ./.github/actions/setup-browser
         with:
-          install-scripts: 'false'
+          browser: ${{ matrix.browser }}
       - name: Download shared browser fixtures
         uses: actions/download-artifact@v8
         with:
           name: browser-build
           path: .
-      - name: Install browser and system dependencies
-        run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
       - name: Run browser partition (including retries)
         env:
           IDUX_E2E_PREBUILT: '1'
-        run: pnpm test:e2e:ci ${{ matrix.partition }}
+        run: node scripts/e2e-ci.mjs ${{ matrix.partition }}
       - name: Verify Chromium CJK label layout
         if: ${{ matrix.browser == 'chromium' }}
         env:
@@ -111,9 +111,9 @@ jobs:
           IDUX_E2E_TARGET: fixture
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/cjk-visual/results.json
         # Keep this known platform-sensitive regression deterministic even when
-        # the random partition assigns its catalogue entry to another browser.
+        # the duration-balanced plan assigns its catalogue entry to another browser.
         # Separate output and list reporting preserve partition receipts/results.
-        run: pnpm exec playwright test e2e/visual.spec.ts --project=chromium --grep 'bar above light demo visual baseline' --output=test-results/cjk-visual --reporter=list,json
+        run: node node_modules/@playwright/test/cli.js test e2e/visual.spec.ts --project=chromium --grep 'bar above light demo visual baseline' --output=test-results/cjk-visual --reporter=list,json
       - name: Report browser tests
         if: ${{ !cancelled() }}
         uses: ./.github/actions/browser-reports
@@ -224,9 +224,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/setup-browser
         with:
-          install-scripts: 'false'
+          browser: chromium
       - uses: actions/download-artifact@v8
         with:
           name: playground-visual-assets-vue2
@@ -235,7 +235,6 @@ jobs:
         with:
           name: playground-visual-assets-vue3
           path: playgrounds/vue3/dist/
-      - run: pnpm exec playwright install --with-deps chromium
       - name: Compare both consumer baselines
         shell: bash
         run: |

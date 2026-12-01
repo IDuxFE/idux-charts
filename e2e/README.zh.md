@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-本地完整套件会在 Chromium、Firefox 和 WebKit 中分别运行所有用例。CI 将完整用例目录随机分成数量均衡的五组，WebKit、Firefox 各执行两组，Chromium 执行一组，因此每次 CI 中每个用例只运行一次。新工作流运行会改变分配；重跑同一次工作流沿用原随机种子，便于复现。
+本地完整套件会在 Chromium、Firefox 和 WebKit 中分别运行所有用例。CI 使用五个不重叠分片，WebKit、Firefox 各两片，Chromium 一片，按预计耗时均衡而非按数量均分。每个用例分配到一片；run ID 用于打破排序平局，同一次运行重试时保留相同计划。
 
 Chromium 任务还会固定执行中文上方标签的视觉回归，使用独立输出目录，保留随机分组的结果及执行回执。
 
@@ -47,7 +47,20 @@ Chromium 任务还会固定执行中文上方标签的视觉回归，使用独�
 
 Linux 的 browser-build 任务统一构建站点和 fixture，随后 WebKit、Firefox、Chromium 在同一个 macOS 矩阵中复用这些生产产物。环境准备、产物下载、浏览器安装、测试执行是独立步骤，可分别比较耗时。不设置 `max-parallel`；实际启动时间由 GitHub runner 容量决定。五个主分片需要五个 macOS 槽位才能同时执行。Playground 功能测试在 Ubuntu 运行，但其独立的 macOS 视觉任务和其他工作流会共用这些额度，因此不保证五片同时启动。任务依赖见[流水线地图](../.github/PIPELINES.zh.md#ci-任务依赖)。
 
-`scripts/e2e-ci.mjs` 收集真实 Playwright 用例目录，以工作流 run ID 和完整用例身份计算哈希，再将打乱后的用例轮流分给五个分片，数量最多相差 1，但不按耗时均衡。运行前会核对 Playwright 实际的 `--test-list` 选择是否与计划一致，防止模糊标题造成遗漏或重复。随机种子、完整分配及各分片的选中列表会保存在报告产物的 `test-results/ci-plan/` 下。最终 CI 门禁比较五个回执，验证覆盖完整、无重叠且数量均衡。用 `IDUX_E2E_SEED` 可以复现某次分配。这种随机策略通过多轮运行提供跨浏览器覆盖；单次完整的三浏览器回归请使用全量命令。
+`scripts/e2e-ci.mjs` 收集真实 Playwright 目录，使用已提交的 [`timings.json`](timings.json) 估算每个用例在对应浏览器的耗时，优先把长用例分配给当前预计负载最小的分片。种子用于打破排序平局，使浏览器分配可随运行变化且能复现；各片数量可以不同。估算不包含 runner 准备、排队及未来重试。
+
+缺少某浏览器记录时，使用同一用例的中位数并按已测浏览器系数调整；新用例依次使用同文件／同浏览器和全套件中位数，无历史时按 1 秒估算。执行前核对实际 `--test-list` 选择；回执包含耗时快照摘要、完整分配和预计负载。最终门禁要求五份回执齐全、无遗漏和重复，并用相同快照重新计算分配计划。实际报告才是实测耗时依据，估算均衡不保证实际执行等长。单次完整三浏览器回归仍使用 `pnpm test:e2e:full`。
+
+从已下载的主套件 `test-results/results.json` 报告显式刷新耗时（每片一份，不包含独立的 CJK 专项报告）：
+
+```sh
+node scripts/e2e-update-timings.mjs /tmp/downloaded-browser-reports
+pnpm exec oxfmt e2e/timings.json --write
+```
+
+更新脚本仅对成功首轮耗时取中位数，排除重试、失败及跳过记录，并保留 CI run／commit 来源。浏览器或用例变更后应在 PR 中评审刷新；CI 只读取版本控制中的快照，不依赖可变的外部耗时数据。`IDUX_E2E_SEED` 可复现分配。
+
+预构建 macOS 任务使用 [setup-browser](../.github/actions/setup-browser/action.yml)，仅在 pnpm 工作区之外安装 Playwright、pngjs、pixelmatch 和 Vite。测试／辅助代码新增外部运行时导入时，须同步 setup action 的依赖清单并在隔离目录验证。工具缓存按 Node／平台、根 manifest 和 action 隔离；浏览器缓存还包含精确 Playwright 版本和浏览器名称。命中缓存后仍由 Playwright 检查浏览器，无缓存时安装相同的精简工具。Vite 预览通过显式配置直接提供站点／fixture 产物、SPA 路由及字体，通过 `configFile: false` 跳过项目构建插件加载，缺失资源仍报错。构建和消费者任务保留正常工作区安装及脚本策略。
 
 `IDUX_E2E_PREBUILT=1` 用于本地重复检查时复用显式构建的产物。`IDUX_E2E_TARGET=site` 可在部署冒烟任务中跳过不用的 fixture 服务；`fixture` 则在只测试 fixture 时跳过站点服务。该变量只选择启动哪些服务，不筛选测试。未设置这些变量时，本地命令仍会构建两套产物。
 
