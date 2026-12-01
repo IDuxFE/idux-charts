@@ -11,7 +11,7 @@
 | 验证            | 范围                                                                                                       |
 | --------------- | ---------------------------------------------------------------------------------------------------------- |
 | `pnpm check:ci` | Lint、格式、类型、单元覆盖率与覆盖率合并测试                                                               |
-| 浏览器 CI       | 共享站点 / fixture 构建；用例随机分为不重叠的五组，分配给 WebKit、Firefox、Chromium；Intel macOS 15        |
+| 浏览器 CI       | 共享站点 / fixture 构建；用例按历史耗时分为不重叠的五组，分配给 WebKit、Firefox、Chromium；Intel macOS 15  |
 | Playgrounds     | Ubuntu Chromium 上的 Vue 2.6 / Vue 3 实际安装包消费者；macOS 检查共享产物的视觉基线                        |
 | 兼容性          | Vue 2.7.16 / 3.5.44 × ECharts 5.4.3 / 6.1.0，另加 Vue 2.6.14 + ECharts 6.1.0；安装包声明与 Chromium 运行时 |
 | 文档            | 域名根路径 `/` 与项目子路径 `/idux-charts/` 的生产站点冒烟测试                                             |
@@ -20,7 +20,7 @@
 
 根目录与两个 Playground 的 Playwright 保持同一精确版本。共享站点样式变更应在三个浏览器运行 `pnpm exec playwright test e2e/site-layout.spec.ts e2e/visual.spec.ts`；评审尺寸与图片后仅更新受影响基线，再不带 `--update-snapshots` 重跑，保留原有容差。重试、报告和针对性命令见 [E2E 维护说明](../e2e/README.zh.md)，性能测试见[性能基线](../e2e/PERFORMANCE.zh.md)。
 
-CI 使用 Node.js 22.14.0、pnpm 11.8.0。锁文件不跟踪，每次安装重新解析声明范围；pnpm store 缓存不冻结版本。共享 setup 为 checks 与版本更新保留安装脚本和 canvas，轻量任务跳过根安装脚本；消费者仍执行自身脚本以初始化 vue-demi。
+CI 使用 Node.js 22.14.0、pnpm 11.8.0。工作区锁文件不跟踪，工作区每次安装重新解析声明范围；pnpm store 缓存不冻结版本。预构建 macOS 测试使用按平台、Node 与 manifest 隔离缓存的精简浏览器运行环境，详见 [E2E 维护](../e2e/README.zh.md#ci-与报告)。共享 setup 为 checks 与版本更新保留安装脚本和 canvas，轻量任务跳过根安装脚本；消费者仍执行自身脚本以初始化 vue-demi。
 
 ## 上游配置
 

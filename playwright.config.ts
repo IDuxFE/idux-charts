@@ -1,6 +1,13 @@
 import { defineConfig, devices } from '@playwright/test'
 
-import { fixtureBaseURL, isCI, serverHost, siteBaseURL, sitePreviewPort } from './e2e/environment'
+import {
+  fixtureBaseURL,
+  fixturePort,
+  isCI,
+  serverHost,
+  siteBaseURL,
+  sitePreviewPort,
+} from './e2e/environment'
 
 const prebuilt = process.env.IDUX_E2E_PREBUILT === '1'
 const target = process.env.IDUX_E2E_TARGET
@@ -48,7 +55,9 @@ export default defineConfig({
             // A fresh production preview avoids HMR/reoptimization during concurrent
             // library builds and never attaches tests to a developer's running server.
             command: guardedServer(
-              `${prebuilt ? '' : 'pnpm build:site && '}pnpm preview --host ${serverHost} --port ${sitePreviewPort} --strictPort`,
+              prebuilt
+                ? `node scripts/e2e-preview.mjs packages/site/dist ${sitePreviewPort} ${serverHost} ${new URL(siteBaseURL).pathname}`
+                : `pnpm build:site && pnpm preview --host ${serverHost} --port ${sitePreviewPort} --strictPort`,
             ),
             url: siteBaseURL,
             reuseExistingServer: false,
@@ -60,7 +69,9 @@ export default defineConfig({
       : [
           {
             command: guardedServer(
-              `${prebuilt ? '' : 'pnpm exec vite build --config e2e/fixture/vite.config.ts && '}pnpm exec vite preview --config e2e/fixture/vite.config.ts`,
+              prebuilt
+                ? `node scripts/e2e-preview.mjs e2e/fixture/dist ${fixturePort} ${serverHost}`
+                : 'pnpm exec vite build --config e2e/fixture/vite.config.ts && pnpm exec vite preview --config e2e/fixture/vite.config.ts',
             ),
             url: fixtureBaseURL,
             reuseExistingServer: false,

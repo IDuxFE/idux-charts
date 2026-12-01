@@ -1,0 +1,65 @@
+# Prebuilt browser jobs need Playwright and pixel comparison helpers, not the
+# development workspace (canvas, typecheck, site/build plugins or Vue consumers).
+# Vite preview uses inline configuration, so it needs no Vue/build plugins.
+# Keep this environment outside pnpm workspaces: pnpm 11 may auto-install them.
+name: Setup prebuilt browser runtime
+description: Restore minimal test tools and the pinned macOS browser
+inputs:
+  browser:
+    description: Playwright browser to install (chromium, firefox or webkit)
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: '22.14.0'
+    # Cache only this isolated runtime. Root/consumer builds keep their normal
+    # dependency resolution and script policy; no node_modules crosses platforms.
+    - name: Restore browser tools
+      id: tools
+      uses: actions/cache@v5
+      with:
+        path: ${{ runner.temp }}/idux-browser-tools
+        key: browser-tools-v1-${{ runner.os }}-${{ runner.arch }}-node22.14-${{ hashFiles('package.json', '.github/actions/setup-browser/action.yml') }}
+    - name: Install browser tools
+      if: steps.tools.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        TOOLS_DIRECTORY: ${{ runner.temp }}/idux-browser-tools
+      run: |
+        node --input-type=module <<'NODE'
+        import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+        import { join } from 'node:path'
+        const { devDependencies } = JSON.parse(readFileSync('package.json', 'utf8'))
+        // Add new external test/helper imports here; validate with the isolated runtime.
+        const dependencies = Object.fromEntries(
+          ['@playwright/test', 'pngjs', 'pixelmatch', 'vite'].map(name => [name, devDependencies[name]]),
+        )
+        mkdirSync(process.env.TOOLS_DIRECTORY, { recursive: true })
+        writeFileSync(join(process.env.TOOLS_DIRECTORY, 'package.json'), JSON.stringify({ private: true, dependencies }))
+        NODE
+        node scripts/ci-timing.mjs "Install isolated browser tools" npm install --prefix "$TOOLS_DIRECTORY" --ignore-scripts --no-audit --no-fund --package-lock=false
+    - name: Link browser tools
+      id: version
+      shell: bash
+      env:
+        TOOLS_DIRECTORY: ${{ runner.temp }}/idux-browser-tools
+        BROWSER: ${{ inputs.browser }}
+      run: |
+        case "$BROWSER" in chromium|firefox|webkit) ;; *) exit 1 ;; esac
+        ln -s "$TOOLS_DIRECTORY/node_modules" node_modules
+        node -e 'const fs = require("node:fs"); const {version} = require("@playwright/test/package.json"); fs.appendFileSync(process.env.GITHUB_OUTPUT, `playwright=${version}\n`)'
+    # Browser revisions are tied to the exact Playwright version. Separate keys
+    # prevent concurrent cold jobs from saving only one engine under a shared key.
+    # Keep install below even on a hit: Playwright validates the restored revision.
+    - name: Restore browser binary
+      uses: actions/cache@v5
+      with:
+        path: ~/Library/Caches/ms-playwright
+        key: browser-binary-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.version.outputs.playwright }}-${{ inputs.browser }}
+    - name: Install browser
+      shell: bash
+      env:
+        BROWSER: ${{ inputs.browser }}
+      run: node scripts/ci-timing.mjs "Install cached browser" node node_modules/@playwright/test/cli.js install --with-deps "$BROWSER"

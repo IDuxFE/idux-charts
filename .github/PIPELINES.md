@@ -52,7 +52,7 @@ flowchart LR
     visuals["playground-visuals · macOS Intel<br/>Vue 2 / Vue 3 prebuilt assets<br/>Reviewed Darwin screenshots"]
     build["browser-build · Ubuntu<br/>Build site + fixture once"]
     coverage["combined-coverage · Ubuntu<br/>Unit + both consumer coverages<br/>Artifact + conditional Codecov upload"]
-    browsers["browser-tests × 5 · macOS Intel<br/>WebKit / Firefox / Chromium<br/>Seeded, disjoint random fifths<br/>Reports + browser-plans receipts"]
+    browsers["browser-tests × 5 · macOS Intel<br/>WebKit / Firefox / Chromium<br/>History-weighted, disjoint partitions<br/>Reports + browser-plans receipts"]
     compat["compatibility × 5 · Ubuntu<br/>Vue 2.7.16 / 3.5.44 × ECharts 5.4.3 / 6.1.0<br/>Vue 2.6.14 + ECharts 6.1.0<br/>Packed declarations + Chromium runtime"]
     smoke["pages-smoke × 2 · Ubuntu<br/>/ + charts.idux.site<br/>/idux-charts/<br/>Production-site Chromium smoke tests"]
     gate["ci · CI result · Ubuntu<br/>if: always()<br/>Require all 8 upstream jobs to succeed<br/>Verify complete, non-overlapping assignments"]
@@ -73,8 +73,9 @@ flowchart LR
 ```
 
 - Independent roots run in parallel. `CI result` directly requires all eight upstream job IDs and every matrix child to succeed, then verifies complete, non-overlapping browser assignments.
-- Browser cases are randomly split into five partitions with counts differing by at most one using the run ID seed: two WebKit, two Firefox and one Chromium. Each case is assigned to one browser; `pnpm test:e2e:full` runs every case in every browser.
+- Browser cases are assigned to five disjoint partitions using per-browser historical durations and seeded tie breaking: two WebKit, two Firefox and one Chromium. Each case is assigned to one browser; `pnpm test:e2e:full` runs every case in every browser.
 - Playground functional tests run on Ubuntu. `playground-visuals` downloads the same instrumented builds and checks the existing Darwin baselines on macOS; it does not rebuild the consumers. This job shares runner capacity with the five main partitions, so five-way execution is not guaranteed.
+- Prebuilt macOS jobs use an isolated Playwright/pixel-comparison runtime and a Vite preview with inline configuration, avoiding workspace installation. Tool and browser caches are keyed by platform/version; see [E2E maintenance](../e2e/README.md#ci-and-reports).
 - Combined code coverage waits for unit tests, Playground functional tests and Playground visual tests, then merges their counters. Browser assignment receipts verify test selection separately from code coverage.
 - Matrices use `fail-fast: false`. Superseded PR / feature runs may be cancelled; main validation is independent per SHA. Reports and artifacts are retained for seven days.
 
@@ -119,7 +120,7 @@ Only a successful **new-package** publication dispatches documentation deploymen
 | Symptom / change                          | Inspect                                                                                                                                                                                   |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Triggers, runners, matrices, dependencies | `workflows/*.yml`; update `ci.needs` when adding a CI job                                                                                                                                 |
-| Install / canvas / cache                  | [setup action](actions/setup/action.yml), [ci-timing.mjs](../scripts/ci-timing.mjs)                                                                                                       |
+| Install / canvas / cache                  | [workspace setup](actions/setup/action.yml), [browser setup](actions/setup-browser/action.yml), [ci-timing.mjs](../scripts/ci-timing.mjs)                                                 |
 | Browser assignment / missing receipts     | [partition runner](../scripts/e2e-ci.mjs), [partitioner](../scripts/e2e-partition.mjs), [verifier](../scripts/e2e-verify-plans.mjs), [reports action](actions/browser-reports/action.yml) |
 | Coverage / consumer compatibility         | [coverage merge](../scripts/merge-coverage.mjs), [Playground preparation](../scripts/prepare-playgrounds.mjs), [declaration tests](../scripts/test-declarations.mjs)                      |
 | npm succeeded, site unchanged             | Release dispatch → Deploy documentation build / deploy → platform Pages deployment                                                                                                        |

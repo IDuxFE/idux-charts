@@ -30,7 +30,7 @@ export default defineConfig({
     // pnpm 11 would auto-install the consumer before running its preview script.
     command:
       process.env.IDUX_PLAYGROUND_PREBUILT === '1'
-        ? 'node ../../node_modules/vite/bin/vite.js preview --port 5182 --strictPort'
+        ? 'node ../../scripts/e2e-preview.mjs dist 5182 127.0.0.1'
         : 'pnpm build && pnpm preview --port 5182 --strictPort',
     url: 'http://127.0.0.1:5182',
     reuseExistingServer: false,
