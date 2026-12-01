@@ -11,8 +11,8 @@
 | 验证            | 范围                                                                                                       |
 | --------------- | ---------------------------------------------------------------------------------------------------------- |
 | `pnpm check:ci` | Lint、格式、类型、单元覆盖率与覆盖率合并测试                                                               |
-| 浏览器 CI       | 共享站点 / fixture 构建；用例随机分为不重叠的三组，分配给 WebKit、Firefox、Chromium；Intel macOS 15        |
-| Playgrounds     | macOS Chromium 上的 Vue 2.6 / Vue 3 实际安装包消费者                                                       |
+| 浏览器 CI       | 共享站点 / fixture 构建；用例随机分为不重叠的五组，分配给 WebKit、Firefox、Chromium；Intel macOS 15        |
+| Playgrounds     | Ubuntu Chromium 上的 Vue 2.6 / Vue 3 实际安装包消费者；macOS 检查共享产物的视觉基线                        |
 | 兼容性          | Vue 2.7.16 / 3.5.44 × ECharts 5.4.3 / 6.1.0，另加 Vue 2.6.14 + ECharts 6.1.0；安装包声明与 Chromium 运行时 |
 | 文档            | 域名根路径 `/` 与项目子路径 `/idux-charts/` 的生产站点冒烟测试                                             |
 

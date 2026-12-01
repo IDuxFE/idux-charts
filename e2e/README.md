@@ -3,8 +3,9 @@
 English | [简体中文](README.zh.md)
 
 The full local suite runs every case in Chromium, Firefox and WebKit. CI randomly
-partitions the complete catalogue into three balanced sets and assigns one set
-to each browser, so each case runs once per CI run. A new workflow run changes
+partitions the complete catalogue into five sets with balanced case counts:
+two WebKit, two Firefox and one Chromium. Each case runs in one partition per CI run.
+A new workflow run changes
 the assignment; rerunning the same workflow keeps its seed for reproduction.
 The Chromium job additionally runs the CJK above-label visual regression on every run, using separate output so partition receipts remain intact.
 
@@ -91,17 +92,19 @@ A Linux browser-build job builds the site and fixture once. WebKit, Firefox and
 Chromium then consume those shared production assets through the same macOS
 matrix. Preparation, artifact download, browser installation and test execution
 are separate steps so their durations can be compared. No `max-parallel` limit
-is set; GitHub runner capacity determines when jobs actually start. The three
-browser jobs and two playground jobs need five macOS slots to run concurrently.
-Other workflow runs can compete for that capacity.
+is set; GitHub runner capacity determines when jobs actually start. The five
+browser jobs need five macOS slots to run concurrently. Playground functional
+tests run on Ubuntu, but their separate macOS visual job and other workflow runs
+share capacity with these partitions. Five partitions do not guarantee five
+simultaneous starts. See [the pipeline map](../.github/PIPELINES.md#ci-dependencies).
 
 `scripts/e2e-ci.mjs` collects the real Playwright catalogue, hashes each complete
 case identity with the workflow run ID, and deals the shuffled cases across the
-three browsers. Counts differ by at most one. It checks Playwright's actual
+five partitions. Counts differ by at most one; execution time is not balanced. It checks Playwright's actual
 `--test-list` selection against the plan before running, preventing ambiguous
 titles from dropping or duplicating cases. Seed, complete assignments and each
-browser's selected list are retained under `test-results/ci-plan/` in the report
-artifacts. The final CI gate compares all three receipts and verifies complete,
+partition's selected list are retained under `test-results/ci-plan/` in the report
+artifacts. The final CI gate compares all five receipts and verifies complete,
 non-overlapping coverage and balanced counts. `IDUX_E2E_SEED` reproduces a particular assignment. This random strategy
 provides cross-browser coverage over multiple runs; use the full command for a
 complete three-browser regression in one run.
@@ -183,12 +186,14 @@ do not reuse root-path build artifacts for a subpath smoke test. After any run,
 including failures or interruptions, close only the browsers and preview servers
 started by that run and verify that their child processes have exited.
 
-Reproduce one CI browser assignment (use the same seed for all three browsers):
+Reproduce one CI browser assignment (use the same seed for all five partitions):
 
 ```sh
-IDUX_E2E_SEED=12345 pnpm test:e2e:ci webkit
-IDUX_E2E_SEED=12345 pnpm test:e2e:ci firefox
-IDUX_E2E_SEED=12345 pnpm test:e2e:ci chromium
+IDUX_E2E_SEED=12345 pnpm test:e2e:ci webkit-1
+IDUX_E2E_SEED=12345 pnpm test:e2e:ci webkit-2
+IDUX_E2E_SEED=12345 pnpm test:e2e:ci firefox-1
+IDUX_E2E_SEED=12345 pnpm test:e2e:ci firefox-2
+IDUX_E2E_SEED=12345 pnpm test:e2e:ci chromium-1
 ```
 
 Add `--plan-only` to inspect and verify the selection without starting browsers.

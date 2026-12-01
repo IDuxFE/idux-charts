@@ -11,8 +11,8 @@ For published-package behavior changes, run `pnpm changelog`, select affected pa
 | Validation      | Scope                                                                                                                  |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `pnpm check:ci` | Lint, format, types, unit coverage and coverage-merge tests                                                            |
-| Browser CI      | Shared site / fixture build; random disjoint thirds on WebKit, Firefox, Chromium; Intel macOS 15                       |
-| Playgrounds     | Vue 2.6 / Vue 3 packed consumers on macOS Chromium                                                                     |
+| Browser CI      | Shared site / fixture build; random disjoint fifths on WebKit, Firefox, Chromium; Intel macOS 15                       |
+| Playgrounds     | Vue 2.6 / Vue 3 packed consumers on Ubuntu Chromium; prebuilt visual checks on macOS                                   |
 | Compatibility   | Vue 2.7.16 / 3.5.44 × ECharts 5.4.3 / 6.1.0, plus Vue 2.6.14 + ECharts 6.1.0; packed declarations and Chromium runtime |
 | Documentation   | Domain `/` and project subpath `/idux-charts/` production-site smoke tests                                             |
 

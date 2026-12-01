@@ -48,18 +48,22 @@ flowchart TB
 ```mermaid
 flowchart LR
     checks["checks · Ubuntu<br/>pnpm check:ci<br/>Lint / 格式 / 类型 / 单元覆盖率<br/>覆盖率合并回归测试"]
-    playground["playground-tests × 2 · macOS Intel<br/>Vue 2.6 / Vue 3<br/>构建 → 打包 → 安装 → Chromium<br/>运行时覆盖率与视觉报告"]
+    playground["playground-tests × 2 · Ubuntu<br/>Vue 2.6 / Vue 3<br/>构建 → 打包 → 安装 → Chromium<br/>功能测试与运行时覆盖率"]
+    visuals["playground-visuals · macOS Intel<br/>Vue 2 / Vue 3 共享构建产物<br/>已评审的 Darwin 截图基线"]
     build["browser-build · Ubuntu<br/>统一构建站点与 fixture"]
     coverage["combined-coverage · Ubuntu<br/>合并单元与两个消费者覆盖率<br/>保留产物；按条件上传 Codecov"]
-    browsers["browser-tests × 3 · macOS Intel<br/>WebKit / Firefox / Chromium<br/>按种子随机均分，三组不重叠<br/>报告与 browser-plans 分配回执"]
+    browsers["browser-tests × 5 · macOS Intel<br/>WebKit / Firefox / Chromium<br/>按种子随机均分，五组不重叠<br/>报告与 browser-plans 分配回执"]
     compat["compatibility × 5 · Ubuntu<br/>Vue 2.7.16 / 3.5.44 × ECharts 5.4.3 / 6.1.0<br/>Vue 2.6.14 + ECharts 6.1.0<br/>安装包声明与 Chromium 运行时"]
     smoke["pages-smoke × 2 · Ubuntu<br/>/ + charts.idux.site<br/>/idux-charts/<br/>Chromium 生产站点冒烟测试"]
-    gate["ci · CI result · Ubuntu<br/>if: always()<br/>要求全部 7 个上游任务成功<br/>验证用例分配完整且不重叠"]
+    gate["ci · CI result · Ubuntu<br/>if: always()<br/>要求全部 8 个上游任务成功<br/>验证用例分配完整且不重叠"]
 
     checks -->|"unit-coverage"| coverage
     playground -->|"playground-coverage × 2"| coverage
     build -->|"browser-build"| browsers
     checks --> gate
+    playground -->|"prebuilt visual assets"| visuals
+    visuals -->|"visual coverage"| coverage
+    visuals --> gate
     playground --> gate
     build --> gate
     coverage --> gate
@@ -68,9 +72,10 @@ flowchart LR
     smoke --> gate
 ```
 
-- 无依赖入口并行运行。`CI result` 直接依赖全部七个上游 job ID，要求每个矩阵子任务成功，再验证浏览器用例分配完整且不重叠。
-- 浏览器用例以 run ID 为种子随机分成三组，每个用例分配给一个浏览器；`pnpm test:e2e:full` 执行全浏览器全量回归。
-- 综合代码覆盖率来自单元测试与两个 Playground 消费者；浏览器分配回执与代码覆盖率分别处理。
+- 无依赖入口并行运行。`CI result` 直接依赖全部八个上游 job ID，要求每个矩阵子任务成功，再验证浏览器用例分配完整且不重叠。
+- 浏览器用例以 run ID 为种子随机分成五组，WebKit、Firefox 各两组，Chromium 一组，每个用例分配给一个浏览器；`pnpm test:e2e:full` 执行全浏览器全量回归。
+- Playground 功能测试在 Ubuntu 执行；`playground-visuals` 下载相同的插桩构建产物，在 macOS 检查现有 Darwin 基线，不重新构建消费者。该任务与五个主分片共用 runner 额度，因此不保证五片始终同时运行。
+- 综合代码覆盖率等待单元测试、Playground 功能测试和视觉测试完成，再合并三者的计数器。浏览器分配回执用于验证用例选择，与代码覆盖率分别处理。
 - 矩阵使用 `fail-fast: false`。PR / 功能分支可取消旧运行，main 按 SHA 独立验证；报告与产物保留七天。
 
 ## 发布与文档部署

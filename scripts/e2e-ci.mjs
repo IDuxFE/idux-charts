@@ -1,7 +1,7 @@
 /**
  * Run one reproducible browser partition of the main E2E catalogue.
- * Entry: pnpm test:e2e:ci <webkit|firefox|chromium> [--plan-only].
- * IDUX_E2E_SEED overrides GITHUB_RUN_ID; all browser jobs must use the same seed.
+ * Entry: pnpm test:e2e:ci <partition-id> [--plan-only].
+ * IDUX_E2E_SEED overrides GITHUB_RUN_ID; all partition jobs must use the same seed.
  * Retains assignment receipts under test-results/ci-plan, including on test failure.
  * Filters are forbidden because final CI requires full, non-overlapping coverage.
  */
@@ -21,10 +21,13 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { browsers, caseId, collectCases, partitionCases, testList } from './e2e-partition.mjs'
+import { partitions, caseId, collectCases, partitionCases, testList } from './e2e-partition.mjs'
 
-const [browser, ...args] = process.argv.slice(2)
-if (!browsers.includes(browser)) throw new Error('Expected a browser: webkit, firefox or chromium')
+const [partitionId, ...args] = process.argv.slice(2)
+const partition = partitions.find(({ id }) => id === partitionId)
+if (!partition)
+  throw new Error(`Expected a partition: ${partitions.map(({ id }) => id).join(', ')}`)
+const { browser } = partition
 const root = fileURLToPath(new URL('..', import.meta.url))
 const cli = createRequire(import.meta.url).resolve('@playwright/test/cli')
 // Run attempts retain GITHUB_RUN_ID, reproducing the assignment during a rerun.
@@ -49,7 +52,7 @@ if (forwarded.some(arg => filters.some(flag => arg === flag || arg.startsWith(`$
   )
 }
 const temporary = mkdtempSync(join(tmpdir(), 'idux-e2e-plan-'))
-const listPath = join(temporary, `${browser}.txt`)
+const listPath = join(temporary, `${partitionId}.txt`)
 const manifestPath = join(temporary, 'assignments.json')
 const output = process.env.IDUX_E2E_PLAN_DIR || join(root, 'test-results', 'ci-plan')
 
@@ -70,8 +73,8 @@ function listTests(extra = []) {
 try {
   const cases = listTests()
   const assignments = partitionCases(cases, seed)
-  const selected = assignments[browser]
-  if (!selected.length) throw new Error(`No tests assigned to ${browser}`)
+  const selected = assignments[partitionId]
+  if (!selected.length) throw new Error(`No tests assigned to ${partitionId}`)
   writeFileSync(listPath, testList(selected, browser))
   writeFileSync(
     manifestPath,
@@ -87,7 +90,7 @@ try {
     throw new Error(
       `Playwright test-list selection differs from seed ${seed}: extra=${JSON.stringify(actual.filter(id => !expected.includes(id)))}, missing=${JSON.stringify(expected.filter(id => !actual.includes(id)))}`,
     )
-  const message = `Random E2E partition: seed=${seed}, ${browser}=${selected.length}/${cases.length}`
+  const message = `Random E2E partition: seed=${seed}, ${partitionId}=${selected.length}/${cases.length}`
   console.log(message)
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(
@@ -109,8 +112,8 @@ try {
   try {
     mkdirSync(output, { recursive: true })
     for (const [source, name] of [
-      [manifestPath, `${browser}-assignments.json`],
-      [listPath, `${browser}.txt`],
+      [manifestPath, `${partitionId}-assignments.json`],
+      [listPath, `${partitionId}.txt`],
     ]) {
       if (existsSync(source)) copyFileSync(source, join(output, name))
     }

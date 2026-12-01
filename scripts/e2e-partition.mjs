@@ -6,7 +6,15 @@
  */
 import { createHash } from 'node:crypto'
 
-export const browsers = ['webkit', 'firefox', 'chromium']
+// Five equally sized jobs keep the default macOS runner pool busy. Chromium
+// also runs the deterministic CJK regression in its workflow job.
+export const partitions = [
+  { id: 'webkit-1', browser: 'webkit' },
+  { id: 'firefox-1', browser: 'firefox' },
+  { id: 'chromium-1', browser: 'chromium' },
+  { id: 'webkit-2', browser: 'webkit' },
+  { id: 'firefox-2', browser: 'firefox' },
+]
 
 export function collectCases(report) {
   if (report.errors?.length) throw new Error('Playwright could not collect the complete suite')
@@ -43,8 +51,10 @@ export function partitionCases(cases, seed) {
     (left, right) =>
       left.rank.localeCompare(right.rank) || caseId(left.test).localeCompare(caseId(right.test)),
   )
-  const assignments = Object.fromEntries(browsers.map(browser => [browser, []]))
-  ranked.forEach(({ test }, index) => assignments[browsers[index % browsers.length]].push(test))
+  const assignments = Object.fromEntries(partitions.map(({ id }) => [id, []]))
+  ranked.forEach(({ test }, index) =>
+    assignments[partitions[index % partitions.length].id].push(test),
+  )
   return assignments
 }
 
@@ -57,17 +67,17 @@ export function testList(cases, browser) {
 
 export function verifyPlans(plans) {
   // Every runner collected independently; reject drift before counting assignments.
-  const reference = plans.webkit
+  const reference = plans[partitions[0].id]
   if (
     !reference ||
-    browsers.some(browser => JSON.stringify(plans[browser]) !== JSON.stringify(reference))
+    partitions.some(({ id }) => JSON.stringify(plans[id]) !== JSON.stringify(reference))
   ) {
     throw new Error('Browser jobs disagreed on the complete assignment')
   }
   if (!reference.seed || !Number.isInteger(reference.total) || reference.total <= 0) {
     throw new Error('Invalid or empty browser assignment')
   }
-  const groups = browsers.map(browser => reference.assignments?.[browser])
+  const groups = partitions.map(({ id }) => reference.assignments?.[id])
   if (groups.some(group => !Array.isArray(group))) throw new Error('Missing browser assignment')
   const ids = groups.flat().map(caseId)
   if (ids.length !== reference.total || new Set(ids).size !== reference.total) {

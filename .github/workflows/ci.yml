@@ -3,6 +3,7 @@
 # Required CI result aggregates every check and verifies browser partition receipts.
 # Keep Darwin visual baselines, consumer coverage and existing retry budgets intact.
 # Matrices have no max-parallel cap; available runner capacity controls actual starts.
+# Five main partitions plus Playground visuals share macOS capacity; starts may queue.
 
 name: CI
 
@@ -56,9 +57,12 @@ jobs:
           if-no-files-found: error
 
   # All browsers consume the same build and select disjoint cases from one run seed.
+  # Five partitions balance case counts, not duration: WebKit/Firefox get two each,
+  # Chromium gets one plus the deterministic CJK regression below. Each browser
+  # project remains capped at one worker; adding jobs does not raise per-runner load.
   # Keep macOS for reviewed screenshot baselines; array order is not runner priority.
   browser-tests:
-    name: Browser tests (${{ matrix.browser }}, random third)
+    name: Browser tests (${{ matrix.partition }}, random fifth)
     runs-on: macos-15-intel
     needs: browser-build
     # Include dependency setup and variable-cost random partitions in the job budget.
@@ -67,7 +71,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [webkit, firefox, chromium]
+        # IDs select disjoint test lists and also namespace reports/receipts.
+        # Keep IDs and browsers aligned with scripts/e2e-partition.mjs; its
+        # regression test rejects matrix drift. A browser name alone is not an ID.
+        include:
+          - partition: webkit-1
+            browser: webkit
+          - partition: firefox-1
+            browser: firefox
+          - partition: chromium-1
+            browser: chromium
+          - partition: webkit-2
+            browser: webkit
+          - partition: firefox-2
+            browser: firefox
     steps:
       - uses: actions/checkout@v7
         with:
@@ -86,7 +103,7 @@ jobs:
       - name: Run browser partition (including retries)
         env:
           IDUX_E2E_PREBUILT: '1'
-        run: pnpm test:e2e:ci ${{ matrix.browser }}
+        run: pnpm test:e2e:ci ${{ matrix.partition }}
       - name: Verify Chromium CJK label layout
         if: ${{ matrix.browser == 'chromium' }}
         env:
@@ -101,7 +118,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/browser-reports
         with:
-          browser: ${{ matrix.browser }}
+          partition: ${{ matrix.partition }}
 
   # Build site + chart fixture once; no browser or canvas execution occurs here.
   # Upload hidden files too because production output can include Pages metadata.
@@ -136,7 +153,7 @@ jobs:
     name: Playground (${{ matrix.vue }})
     env:
       CHARTS_COVERAGE: '1'
-    runs-on: macos-15-intel
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -153,7 +170,19 @@ jobs:
       - run: pnpm playgrounds:prepare ${{ matrix.vue }}
       - name: Install Playground browser
         run: node scripts/ci-timing.mjs "Install Playground Chromium" pnpm --dir playgrounds/${{ matrix.vue }} exec playwright install --with-deps chromium
-      - run: pnpm --dir playgrounds/${{ matrix.vue }} test:e2e
+      # Reviewed visual baselines are Darwin-specific; a separate macOS job
+      # compares these same packed-consumer builds without rebuilding them.
+      # Keep this exclusion aligned with visual.spec.js: all other tests stay here.
+      - run: pnpm --dir playgrounds/${{ matrix.vue }} test:e2e --grep-invert 'preserves (light|dark) chart appearance'
+      # Upload dist only: macOS serves these instrumented browser assets using
+      # root tooling, without copying Linux node_modules or reinstalling consumers.
+      - name: Upload Playground visual assets
+        uses: actions/upload-artifact@v7
+        with:
+          name: playground-visual-assets-${{ matrix.vue }}
+          path: playgrounds/${{ matrix.vue }}/dist/
+          retention-days: 7
+          if-no-files-found: error
       - name: Summarize playground tests
         if: ${{ !cancelled() }}
         run: node scripts/e2e-summary.mjs playgrounds/${{ matrix.vue }}/test-results/results.json
@@ -177,11 +206,72 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # Merge Linux unit counters with both macOS consumers using original-source maps.
+  # Retain reviewed Darwin snapshots while functional consumers run on Ubuntu.
+  # One macOS job checks both prebuilt apps; no library/consumer rebuild.
+  # It shares runner capacity with browser-tests and can delay a partition start.
+  # Do not rename Darwin baselines or update snapshots to bypass platform drift.
+  playground-visuals:
+    name: Playground visual baselines
+    needs: playground-tests
+    runs-on: macos-15-intel
+    timeout-minutes: 10
+    env:
+      # Fail on missing assets rather than silently rebuilding a different consumer.
+      IDUX_PLAYGROUND_PREBUILT: '1'
+      # Downloaded dist is already instrumented; retain visual-test counters too.
+      CHARTS_COVERAGE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          install-scripts: 'false'
+      - uses: actions/download-artifact@v8
+        with:
+          name: playground-visual-assets-vue2
+          path: playgrounds/vue2/dist/
+      - uses: actions/download-artifact@v8
+        with:
+          name: playground-visual-assets-vue3
+          path: playgrounds/vue3/dist/
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Compare both consumer baselines
+        shell: bash
+        run: |
+          # Attempt both apps so one failure does not hide the other app's report.
+          # Preserve a nonzero result if either command fails.
+          status=0
+          for vue in vue2 vue3; do
+            pnpm --dir "playgrounds/$vue" exec playwright test visual.spec.js || status=1
+          done
+          exit "$status"
+      - name: Upload Playground visual coverage
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playground-coverage-visual-${{ github.run_id }}
+          overwrite: true
+          path: coverage/playgrounds/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Upload Playground visual reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playground-visual-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            playgrounds/*/playwright-report/
+            playgrounds/*/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Merge unit, Linux functional and macOS visual counters onto original sources.
+  # Wait for visual uploads too; otherwise valid visual-test coverage is omitted.
   # Run IDs prevent reading artifacts from unrelated runs; both Vue results are required.
   combined-coverage:
     name: Combined coverage
-    needs: [checks, playground-tests]
+    needs: [checks, playground-tests, playground-visuals]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -197,6 +287,8 @@ jobs:
           path: coverage/
       - uses: actions/download-artifact@v8
         with:
+          # Match vue2, vue3 and visual counters. Keep artifact subdirectories
+          # separate: the merger reads JSON recursively without file collisions.
           pattern: playground-coverage-*-${{ github.run_id }}
           path: coverage/playgrounds/
       - run: pnpm coverage:merge
@@ -311,6 +403,7 @@ jobs:
         browser-build,
         browser-tests,
         playground-tests,
+        playground-visuals,
         combined-coverage,
         compatibility,
         pages-smoke,

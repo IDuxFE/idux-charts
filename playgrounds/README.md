@@ -42,7 +42,7 @@ pnpm test
 
 E2E tests run Chromium against production builds to verify actual SVG rendering, ECharts options, data updates, dynamic attributes, loading, theme recreation, resizing, click events, and remounting. They also collect page and console errors. Each application generates its own HTML report with screenshots after theme switching, retaining screenshots on failure; CI records traces on the first retry, while local runs retain failure traces. Visual tests maintain default and dark theme baselines for bar, line, and pie charts: 12 screenshots across both applications. Comparisons use `toHaveScreenshot` with a maximum pixel difference ratio of 0.5%, matching the existing site tests.
 
-Do not commit application lockfiles, `vendor/`, build artifacts, or test output. The root workspace, lint, and format commands exclude the playgrounds. Root tests invoke their independent suites explicitly. Do not add workspace dependencies, source aliases, or linked library directories to these applications.
+Do not commit application lockfiles, `vendor/`, build artifacts, or test output. The root workspace excludes the playground applications; root lint and format checks include their tracked source and configuration files. Root tests invoke their independent suites explicitly. Do not add workspace dependencies, source aliases, or linked library directories to these applications.
 
 ## Update visual baselines
 
@@ -56,7 +56,7 @@ Review the updated screenshots before committing. Do not update baselines to byp
 
 ## CI conventions
 
-The site, behavior test fixture, and both playground E2E suites build first, then start independent preview servers. Local and CI runs use the same mode without reusing development servers or enabling HMR. The site is served at `/`, matching `https://charts.idux.site/`. Playwright manages the servers.
+Tests use production builds and independent preview servers, without reusing development servers or enabling HMR. Local Playground runs build before starting the preview; the macOS CI visual job reuses the Ubuntu build described below. The site is served at `/`, matching `https://charts.idux.site/`. Playwright manages the servers.
 
 Install root dependencies first, then install the browsers and system dependencies required by the pinned Playwright version:
 
@@ -73,7 +73,13 @@ PLAYWRIGHT_DOWNLOAD_HOST=https://registry.npmmirror.com/-/binary/playwright pnpm
 
 `pnpm test` handles library packaging, dependency installation for both independent playgrounds, application builds, unit tests, behavior tests, and screenshot comparisons. There is no need to run `pnpm start` beforehand. Pin Node.js, pnpm, Playwright, the operating system, and fonts in CI.
 
-The committed screenshot baselines currently target macOS (`darwin`). For Linux CI, generate and review baselines for the site and both playgrounds in the pinned Linux environment first. Do not rename macOS screenshots as Linux baselines. Normal CI runs must not pass `--update-snapshots`. Archive `playwright-report/` and `test-results/` from the repository root and both playgrounds as test artifacts.
+CI separates execution by platform:
+
+- `playground-tests` builds and installs each packed consumer on Ubuntu, runs all tests except the two light/dark visual cases, and uploads its instrumented `dist/` and functional coverage.
+- `playground-visuals` downloads both builds on macOS and runs `visual.spec.js` for each application. `IDUX_PLAYGROUND_PREBUILT=1` skips rebuilding; use it only with freshly supplied consumer assets. The job collects visual-test coverage and reports, and fails if either application fails.
+- `combined-coverage` waits for both stages and unit tests, then merges their counters. The visual job also participates directly in `CI result` and shares macOS capacity with the main E2E partitions.
+
+The committed screenshot baselines target macOS (`darwin`). Moving visual comparisons to Linux requires separately generated and reviewed Linux baselines; do not rename Darwin images or enable `--update-snapshots` in normal CI. Reports and failure artifacts are retained for seven days. See [the pipeline map](../.github/PIPELINES.md#ci-dependencies) for job dependencies.
 
 ## Theme and local configuration playground
 
@@ -81,7 +87,7 @@ Open `/?theme` in either app to test Pie, Radar, Gauge and LiquidFill from packe
 
 The theme page also exercises `CHART_THEME_TOKEN`: mutate a provided ECharts theme object, verify chart reinitialization, apply an explicit per-chart theme and restore inheritance. These checks run against packed artifacts in both Vue 2 and Vue 3.
 
-Root E2E uses four local workers (two in CI), with independent tests within each file running in parallel. Both playgrounds use two workers each. `pnpm test:playgrounds` builds and packs the library once, installs both apps concurrently, then runs their suites concurrently on separate ports. To prepare only one app, run `pnpm playgrounds:prepare vue2` or `vue3`. Override root concurrency with `pnpm test:e2e --workers=2` on smaller machines. Do not launch multiple root E2E commands in the same checkout: they share build output, preview ports, and report directories. CI shards use isolated runners.
+Root E2E allows four workers locally and two in CI, with each browser project capped at one worker. Each Playground allows four workers locally and one in CI. `pnpm test:playgrounds` builds and packs the library once, installs both apps concurrently, then runs the Vue 2 and Vue 3 suites sequentially. Prepare only one app with `pnpm playgrounds:prepare vue2` or `vue3`. Do not launch multiple root E2E commands in the same checkout: they share build output, preview ports and report directories. CI partitions use isolated runners.
 
 Map lifecycle, geo viewport preservation, aggregate/subpath exports, and helper types are covered by the separate packed-consumer matrix: after `pnpm build:lib`, run `pnpm test:declarations --runtime`. It includes Vue 2.6/2.7/3 and ECharts 5/6; the playground pages above do not include a Map demo.
 

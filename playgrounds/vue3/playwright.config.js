@@ -26,7 +26,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'pnpm build && pnpm preview --port 5183 --strictPort',
+    command: `${process.env.IDUX_PLAYGROUND_PREBUILT === '1' ? '' : 'pnpm build && '}pnpm preview --port 5183 --strictPort`,
     url: 'http://127.0.0.1:5183',
     reuseExistingServer: false,
   },
