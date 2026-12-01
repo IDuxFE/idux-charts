@@ -1,5 +1,13 @@
 # @idux/charts-plots
 
+## 1.8.2
+
+### Patch Changes
+
+- a7680f7: Keep default HTML tooltips visible outside small clipping cards, constrain placement and oversized content to the viewport, and handle scrolling and element fullscreen transitions. Preserve explicit native placement options and clean up portal resources with the chart.
+- Updated dependencies [a7680f7]
+  - @idux/charts-core@1.8.2
+
 ## 1.8.1
 
 ### Patch Changes
