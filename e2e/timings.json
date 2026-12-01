@@ -1,0 +1,1950 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "run": "https://github.com/IDuxFE/idux-charts/actions/runs/46547013584",
+      "commit": "ec31fb491c587091614163b274c1ebb59ff40821"
+    },
+    {
+      "run": "https://github.com/IDuxFE/idux-charts/actions/runs/46548547711",
+      "commit": "f2c3bcccc7b446b85253bf67181d0af32de8b6bf"
+    },
+    {
+      "run": "https://github.com/IDuxFE/idux-charts/actions/runs/46550430346",
+      "commit": "10ade303543839e4206cf320e39441129f1077cd"
+    },
+    {
+      "run": "https://github.com/IDuxFE/idux-charts/actions/runs/46554118272",
+      "commit": "939522b3aae6257860298c9b889c0df193e8f0a3"
+    },
+    {
+      "run": "https://github.com/IDuxFE/idux-charts/actions/runs/46555581101",
+      "commit": "7ada6e3b143db3d61e0a0782a7db3268163d1a80"
+    },
+    {
+      "run": "https://github.com/IDuxFE/idux-charts/actions/runs/46557221926",
+      "commit": "6c430af5e157e774bebdc7df95a97fbf6d0a393c"
+    },
+    {
+      "run": "https://github.com/IDuxFE/idux-charts/actions/runs/46565657793",
+      "commit": "08ee623cafb90e96aee5fb31de10ab2bb2a2bc49"
+    }
+  ],
+  "tests": {
+    "[\"bar-demo-controls.spec.ts\",\"above-label missing bars follow the site dark theme\"]": {
+      "chromium": 2256,
+      "firefox": 4481,
+      "webkit": 3903
+    },
+    "[\"bar-demo-controls.spec.ts\",\"bar example catalogue and legend totals remain complete\"]": {
+      "chromium": 2697,
+      "firefox": 4522,
+      "webkit": 8028
+    },
+    "[\"bar-demo-controls.spec.ts\",\"bar legend paging preserves zoom, selection and wheel behavior\"]": {
+      "firefox": 6040,
+      "webkit": 6517
+    },
+    "[\"bar-demo-controls.spec.ts\",\"bar legend resize preserves its page anchor, selection and zoom\"]": {
+      "chromium": 4570,
+      "firefox": 4627,
+      "webkit": 7496
+    },
+    "[\"bar-demo-controls.spec.ts\",\"bar legend tooltips keep five columns within the viewport after selection\"]": {
+      "firefox": 4293,
+      "webkit": 6523
+    },
+    "[\"bar-demo-controls.spec.ts\",\"bar legends wrap and enable pagination as the series count grows\"]": {
+      "chromium": 2291,
+      "firefox": 3914,
+      "webkit": 5037
+    },
+    "[\"bar-demo-controls.spec.ts\",\"category bars follow the site theme for the slider, tooltip and data states\"]": {
+      "chromium": 4528,
+      "firefox": 10974,
+      "webkit": 12703
+    },
+    "[\"bar-demo-controls.spec.ts\",\"external options override the category defaults and can be removed\"]": {
+      "chromium": 1964,
+      "webkit": 2847
+    },
+    "[\"bar-demo-controls.spec.ts\",\"grouped hover keeps valid values and shows reasons for only the missing series\"]": {
+      "chromium": 1477,
+      "firefox": 2028,
+      "webkit": 2557
+    },
+    "[\"bar-demo-controls.spec.ts\",\"missing data shows a persistent red band and a reason on hover\"]": {
+      "firefox": 3346
+    },
+    "[\"bar-demo-controls.spec.ts\",\"the dashed reference draws beneath the bars and can be toggled by its legend\"]": {
+      "chromium": 1920,
+      "webkit": 4652
+    },
+    "[\"bar-demo-controls.spec.ts\",\"the gray hover band adds 6px to each side of a bar\"]": {
+      "firefox": 2191,
+      "webkit": 2562
+    },
+    "[\"bar-demo-controls.spec.ts\",\"the responsive card fills the card body\"]": {
+      "chromium": 832,
+      "firefox": 1967,
+      "webkit": 1791
+    },
+    "[\"bar-demo-controls.spec.ts\",\"分组柱状图-横向 handles zero, missing and reference states\"]": {
+      "chromium": 1455,
+      "firefox": 2586,
+      "webkit": 3759
+    },
+    "[\"bar-demo-controls.spec.ts\",\"分组柱状图-横向 preserves its instance through loading, empty and normal states\"]": {
+      "chromium": 2748,
+      "firefox": 1988,
+      "webkit": 2481
+    },
+    "[\"bar-demo-controls.spec.ts\",\"分组柱状图-横向 renders normal data, gradients and shadows\"]": {
+      "chromium": 597,
+      "firefox": 2071,
+      "webkit": 2206
+    },
+    "[\"bar-demo-controls.spec.ts\",\"分组柱状图-横向 restores normal data and resizes after the extreme scenario\"]": {
+      "chromium": 1152,
+      "firefox": 2064,
+      "webkit": 2980
+    },
+    "[\"bar-demo-controls.spec.ts\",\"分组柱状图-竖向 handles zero, missing and reference states\"]": {
+      "chromium": 1760,
+      "firefox": 3067,
+      "webkit": 2840
+    },
+    "[\"bar-demo-controls.spec.ts\",\"分组柱状图-竖向 pans to the last category and applies its fixed width rule when zooming\"]": {
+      "chromium": 4716,
+      "firefox": 5805,
+      "webkit": 5722
+    },
+    "[\"bar-demo-controls.spec.ts\",\"分组柱状图-竖向 preserves its instance through loading, empty and normal states\"]": {
+      "chromium": 1352,
+      "firefox": 2372
+    },
+    "[\"bar-demo-controls.spec.ts\",\"分组柱状图-竖向 renders normal data, gradients and shadows\"]": {
+      "firefox": 1765,
+      "webkit": 1963
+    },
+    "[\"bar-demo-controls.spec.ts\",\"分组柱状图-竖向 restores normal data and resizes after the extreme scenario\"]": {
+      "chromium": 3610,
+      "firefox": 2417,
+      "webkit": 3278
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-横向 handles zero, missing and reference states\"]": {
+      "chromium": 1953,
+      "firefox": 3089,
+      "webkit": 3109
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-横向 pans to the last category and applies its fixed width rule when zooming\"]": {
+      "chromium": 4240,
+      "firefox": 4191,
+      "webkit": 5622
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-横向 preserves its instance through loading, empty and normal states\"]": {
+      "chromium": 1201,
+      "firefox": 3763,
+      "webkit": 5978
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-横向 renders normal data, gradients and shadows\"]": {
+      "chromium": 2021,
+      "firefox": 1607,
+      "webkit": 1761
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-横向 restores normal data and resizes after the extreme scenario\"]": {
+      "chromium": 1895,
+      "firefox": 5886,
+      "webkit": 3295
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-横向上方 handles zero, missing and reference states\"]": {
+      "chromium": 2491,
+      "firefox": 3029,
+      "webkit": 2871
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-横向上方 pans to the last category and applies its fixed width rule when zooming\"]": {
+      "chromium": 3295,
+      "firefox": 7086,
+      "webkit": 5157
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-横向上方 preserves its instance through loading, empty and normal states\"]": {
+      "chromium": 1377,
+      "firefox": 3232,
+      "webkit": 1858
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-横向上方 renders normal data, gradients and shadows\"]": {
+      "chromium": 757,
+      "firefox": 1485,
+      "webkit": 1739
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-横向上方 restores normal data and resizes after the extreme scenario\"]": {
+      "chromium": 1355,
+      "firefox": 2934,
+      "webkit": 2479
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-竖向 handles zero, missing and reference states\"]": {
+      "chromium": 3905,
+      "firefox": 4683,
+      "webkit": 3476
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-竖向 pans to the last category and applies its fixed width rule when zooming\"]": {
+      "chromium": 6271,
+      "firefox": 7422,
+      "webkit": 7765
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-竖向 preserves its instance through loading, empty and normal states\"]": {
+      "firefox": 5732,
+      "webkit": 3178
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-竖向 renders normal data, gradients and shadows\"]": {
+      "chromium": 2140,
+      "webkit": 6426
+    },
+    "[\"bar-demo-controls.spec.ts\",\"基础柱状图-竖向 restores normal data and resizes after the extreme scenario\"]": {
+      "chromium": 2270,
+      "webkit": 6147
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-横向 handles zero, missing and reference states\"]": {
+      "firefox": 2328,
+      "webkit": 3124
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-横向 preserves its instance through loading, empty and normal states\"]": {
+      "firefox": 2172,
+      "webkit": 2876
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-横向 renders normal data, gradients and shadows\"]": {
+      "chromium": 949,
+      "firefox": 1480,
+      "webkit": 1583
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-横向 restores normal data and resizes after the extreme scenario\"]": {
+      "chromium": 1531,
+      "firefox": 2909,
+      "webkit": 2705
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-横向 updates total labels after selection and retains them through loading\"]": {
+      "chromium": 2794,
+      "firefox": 2871,
+      "webkit": 3278
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-竖向 handles zero, missing and reference states\"]": {
+      "chromium": 3285,
+      "firefox": 3542,
+      "webkit": 2995
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-竖向 pans to the last category and applies its fixed width rule when zooming\"]": {
+      "firefox": 7252,
+      "webkit": 7055
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-竖向 preserves its instance through loading, empty and normal states\"]": {
+      "firefox": 2308,
+      "webkit": 2382
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-竖向 renders normal data, gradients and shadows\"]": {
+      "chromium": 970,
+      "firefox": 1835,
+      "webkit": 1574
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-竖向 restores normal data and resizes after the extreme scenario\"]": {
+      "chromium": 2669,
+      "firefox": 2767,
+      "webkit": 4168
+    },
+    "[\"bar-demo-controls.spec.ts\",\"堆叠柱状图-竖向 updates total labels after selection and retains them through loading\"]": {
+      "chromium": 2599,
+      "firefox": 3272,
+      "webkit": 2945
+    },
+    "[\"bar-stripe-layers.spec.ts\",\"external overrides keep the hover band behind the bar and stripes above it\"]": {
+      "chromium": 3740,
+      "firefox": 5882,
+      "webkit": 6315
+    },
+    "[\"behavior.spec.ts\",\"area browser behavior\",\"disposes on unmount and remounts repeatedly without duplicate events\"]": {
+      "chromium": 1517,
+      "firefox": 2527,
+      "webkit": 2017
+    },
+    "[\"behavior.spec.ts\",\"area browser behavior\",\"forwards real clicks, payloads and once listeners through the wrapper\"]": {
+      "firefox": 1814,
+      "webkit": 1780
+    },
+    "[\"behavior.spec.ts\",\"area browser behavior\",\"reinitializes for theme and renderer changes while preserving behavior\"]": {
+      "chromium": 1663,
+      "webkit": 2630
+    },
+    "[\"behavior.spec.ts\",\"area browser behavior\",\"resizes to parent dimensions and honors autoResize changes\"]": {
+      "chromium": 2551,
+      "firefox": 2442,
+      "webkit": 1928
+    },
+    "[\"behavior.spec.ts\",\"area browser behavior\",\"shows a tooltip from actual mouse hover and toggles a legend item\"]": {
+      "chromium": 1654,
+      "firefox": 2604
+    },
+    "[\"behavior.spec.ts\",\"area browser behavior\",\"updates replaced and nested data, clears and restores it without recreating the instance\"]": {
+      "chromium": 1271,
+      "firefox": 2114,
+      "webkit": 1525
+    },
+    "[\"behavior.spec.ts\",\"bar browser behavior\",\"disposes on unmount and remounts repeatedly without duplicate events\"]": {
+      "chromium": 1751,
+      "firefox": 3252,
+      "webkit": 1633
+    },
+    "[\"behavior.spec.ts\",\"bar browser behavior\",\"forwards real clicks, payloads and once listeners through the wrapper\"]": {
+      "chromium": 1241,
+      "firefox": 1762,
+      "webkit": 1424
+    },
+    "[\"behavior.spec.ts\",\"bar browser behavior\",\"reinitializes for theme and renderer changes while preserving behavior\"]": {
+      "chromium": 1927,
+      "firefox": 2368,
+      "webkit": 2476
+    },
+    "[\"behavior.spec.ts\",\"bar browser behavior\",\"resizes to parent dimensions and honors autoResize changes\"]": {
+      "chromium": 2034,
+      "webkit": 2074
+    },
+    "[\"behavior.spec.ts\",\"bar browser behavior\",\"shows a tooltip from actual mouse hover and toggles a legend item\"]": {
+      "chromium": 1540,
+      "webkit": 1832
+    },
+    "[\"behavior.spec.ts\",\"bar browser behavior\",\"updates replaced and nested data, clears and restores it without recreating the instance\"]": {
+      "chromium": 1426,
+      "firefox": 3725,
+      "webkit": 1694
+    },
+    "[\"behavior.spec.ts\",\"category area browser behavior\",\"draws the stacked gap marker and exposes the original sample to callbacks\"]": {
+      "chromium": 702,
+      "firefox": 1390,
+      "webkit": 1500
+    },
+    "[\"behavior.spec.ts\",\"category area browser behavior\",\"removes stale data and helper series with merge requested\"]": {
+      "chromium": 1243,
+      "firefox": 1982,
+      "webkit": 1825
+    },
+    "[\"behavior.spec.ts\",\"line browser behavior\",\"disposes on unmount and remounts repeatedly without duplicate events\"]": {
+      "chromium": 1662,
+      "firefox": 2504,
+      "webkit": 2219
+    },
+    "[\"behavior.spec.ts\",\"line browser behavior\",\"forwards real clicks, payloads and once listeners through the wrapper\"]": {
+      "firefox": 2201,
+      "webkit": 1856
+    },
+    "[\"behavior.spec.ts\",\"line browser behavior\",\"reinitializes for theme and renderer changes while preserving behavior\"]": {
+      "chromium": 1645,
+      "firefox": 2644,
+      "webkit": 2438
+    },
+    "[\"behavior.spec.ts\",\"line browser behavior\",\"resizes to parent dimensions and honors autoResize changes\"]": {
+      "chromium": 1832,
+      "firefox": 2125,
+      "webkit": 2005
+    },
+    "[\"behavior.spec.ts\",\"line browser behavior\",\"shows a tooltip from actual mouse hover and toggles a legend item\"]": {
+      "chromium": 1411,
+      "firefox": 2811,
+      "webkit": 1834
+    },
+    "[\"behavior.spec.ts\",\"line browser behavior\",\"updates replaced and nested data, clears and restores it without recreating the instance\"]": {
+      "chromium": 1109,
+      "firefox": 2333,
+      "webkit": 1642
+    },
+    "[\"behavior.spec.ts\",\"pie browser behavior\",\"disposes on unmount and remounts repeatedly without duplicate events\"]": {
+      "chromium": 1525,
+      "firefox": 2087,
+      "webkit": 1917
+    },
+    "[\"behavior.spec.ts\",\"pie browser behavior\",\"forwards real clicks, payloads and once listeners through the wrapper\"]": {
+      "chromium": 1188,
+      "firefox": 2091,
+      "webkit": 1620
+    },
+    "[\"behavior.spec.ts\",\"pie browser behavior\",\"reinitializes for theme and renderer changes while preserving behavior\"]": {
+      "chromium": 3089,
+      "firefox": 2519,
+      "webkit": 2318
+    },
+    "[\"behavior.spec.ts\",\"pie browser behavior\",\"resizes to parent dimensions and honors autoResize changes\"]": {
+      "chromium": 1573,
+      "firefox": 2070,
+      "webkit": 1547
+    },
+    "[\"behavior.spec.ts\",\"pie browser behavior\",\"shows a tooltip from actual mouse hover and toggles a legend item\"]": {
+      "chromium": 1678,
+      "firefox": 1799,
+      "webkit": 1746
+    },
+    "[\"behavior.spec.ts\",\"pie browser behavior\",\"updates replaced and nested data, clears and restores it without recreating the instance\"]": {
+      "chromium": 1326,
+      "webkit": 1663
+    },
+    "[\"bullet-demo-controls.spec.ts\",\"bullet bullet-grouped-range-label keeps valid intervals at collision\"]": {
+      "chromium": 3193,
+      "firefox": 4648,
+      "webkit": 4593
+    },
+    "[\"bullet-demo-controls.spec.ts\",\"bullet bullet-grouped-range-label keeps valid intervals at maximum\"]": {
+      "chromium": 3027,
+      "firefox": 4891,
+      "webkit": 4889
+    },
+    "[\"bullet-demo-controls.spec.ts\",\"bullet bullet-grouped-range-label keeps valid intervals at minimum\"]": {
+      "chromium": 2216,
+      "firefox": 3198
+    },
+    "[\"bullet-demo-controls.spec.ts\",\"bullet bullet-range-label keeps valid intervals at collision\"]": {
+      "chromium": 1579,
+      "firefox": 1979,
+      "webkit": 2759
+    },
+    "[\"bullet-demo-controls.spec.ts\",\"bullet bullet-range-label keeps valid intervals at maximum\"]": {
+      "firefox": 2568,
+      "webkit": 3107
+    },
+    "[\"bullet-demo-controls.spec.ts\",\"bullet bullet-range-label keeps valid intervals at minimum\"]": {
+      "chromium": 1333,
+      "firefox": 2187,
+      "webkit": 1906
+    },
+    "[\"bullet-demo-controls.spec.ts\",\"bullet 分组子弹图——无特定范围区间 uses caller-provided zero text\"]": {
+      "chromium": 1304,
+      "firefox": 2089,
+      "webkit": 2303
+    },
+    "[\"bullet-demo-controls.spec.ts\",\"bullet 分组子弹图——有特定范围区间 uses caller-provided zero text\"]": {
+      "chromium": 1305,
+      "firefox": 2106,
+      "webkit": 1987
+    },
+    "[\"bullet-demo-controls.spec.ts\",\"bullet 单子弹图——无范围区间 uses caller-provided zero text\"]": {
+      "chromium": 1639,
+      "webkit": 2137
+    },
+    "[\"bullet-demo-controls.spec.ts\",\"bullet 单子弹图——有范围区间 uses caller-provided zero text\"]": {
+      "chromium": 1325,
+      "firefox": 2098,
+      "webkit": 1726
+    },
+    "[\"bullet-example-contract.spec.ts\",\"bullet 单子弹图——无范围区间 formats tooltip names and percentages\"]": {
+      "chromium": 1751,
+      "firefox": 3388,
+      "webkit": 3846
+    },
+    "[\"bullet-example-contract.spec.ts\",\"bullet 单子弹图——有范围区间 formats tooltip names and percentages\"]": {
+      "chromium": 2721,
+      "firefox": 3443,
+      "webkit": 4603
+    },
+    "[\"bullet-example-contract.spec.ts\",\"bullet 卡片场景 formats tooltip names and percentages\"]": {
+      "chromium": 1874,
+      "firefox": 2874,
+      "webkit": 5290
+    },
+    "[\"bullet-example-contract.spec.ts\",\"bullet 数据展示场景 formats tooltip names and percentages\"]": {
+      "chromium": 1796,
+      "firefox": 3652,
+      "webkit": 4711
+    },
+    "[\"bullet-native-options.spec.ts\",\"bullet native configuration demo applies representative overrides\"]": {
+      "chromium": 3171,
+      "firefox": 2740,
+      "webkit": 3508
+    },
+    "[\"bullet-native-options.spec.ts\",\"bullet preserves hover hatching in 分组子弹图——上方标签\"]": {
+      "chromium": 2838,
+      "firefox": 3003,
+      "webkit": 3568
+    },
+    "[\"bullet-native-options.spec.ts\",\"bullet preserves hover hatching in 分组子弹图——无特定范围区间\"]": {
+      "chromium": 1733,
+      "firefox": 3819,
+      "webkit": 3299
+    },
+    "[\"bullet-native-options.spec.ts\",\"bullet preserves hover hatching in 分组子弹图——有特定范围区间\"]": {
+      "chromium": 1866,
+      "firefox": 3014
+    },
+    "[\"bullet-native-options.spec.ts\",\"bullet preserves hover hatching in 单子弹图——无范围区间\"]": {
+      "chromium": 5904,
+      "firefox": 1878,
+      "webkit": 3570
+    },
+    "[\"bullet-native-options.spec.ts\",\"bullet preserves hover hatching in 单子弹图——有范围区间\"]": {
+      "chromium": 2804,
+      "firefox": 2381,
+      "webkit": 4070
+    },
+    "[\"cartesian.spec.ts\",\"cartesian 0 portal=body renders markers, multi-axis units and theme-aware tooltips\"]": {
+      "chromium": 1965,
+      "firefox": 3174,
+      "webkit": 2072
+    },
+    "[\"cartesian.spec.ts\",\"cartesian 0 portal=chart renders markers, multi-axis units and theme-aware tooltips\"]": {
+      "chromium": 1459,
+      "firefox": 2768,
+      "webkit": 2227
+    },
+    "[\"cartesian.spec.ts\",\"cartesian 0 portal=host renders markers, multi-axis units and theme-aware tooltips\"]": {
+      "chromium": 1477,
+      "firefox": 1883,
+      "webkit": 2756
+    },
+    "[\"cartesian.spec.ts\",\"cartesian 1 portal=body renders markers, multi-axis units and theme-aware tooltips\"]": {
+      "chromium": 1522,
+      "firefox": 1959,
+      "webkit": 3117
+    },
+    "[\"cartesian.spec.ts\",\"cartesian 1 portal=chart renders markers, multi-axis units and theme-aware tooltips\"]": {
+      "chromium": 1920,
+      "firefox": 2543,
+      "webkit": 2936
+    },
+    "[\"cartesian.spec.ts\",\"cartesian 1 portal=host renders markers, multi-axis units and theme-aware tooltips\"]": {
+      "chromium": 1831,
+      "firefox": 2382,
+      "webkit": 4766
+    },
+    "[\"cartesian.spec.ts\",\"portalled tooltips keep independent themes on the same page\"]": {
+      "chromium": 900,
+      "firefox": 2184,
+      "webkit": 1786
+    },
+    "[\"category-label.spec.ts\",\"bar long labels retain full hover text across missing, zero, zoom and theme changes\"]": {
+      "chromium": 2954,
+      "firefox": 4556,
+      "webkit": 2781
+    },
+    "[\"category-label.spec.ts\",\"bullet long labels retain full hover text across missing, zero, zoom and theme changes\"]": {
+      "chromium": 3570,
+      "firefox": 2939,
+      "webkit": 3412
+    },
+    "[\"category-legend-spacing.spec.ts\",\"area multi-row legends keep columns aligned with a 16px row gap\"]": {
+      "chromium": 3008,
+      "webkit": 4640
+    },
+    "[\"category-legend-spacing.spec.ts\",\"bar multi-row legends keep columns aligned with a 16px row gap\"]": {
+      "chromium": 2449,
+      "firefox": 4772,
+      "webkit": 4307
+    },
+    "[\"category-legend-spacing.spec.ts\",\"line multi-row legends keep columns aligned with a 16px row gap\"]": {
+      "chromium": 2566,
+      "firefox": 2339,
+      "webkit": 3284
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in absolute\"]": {
+      "chromium": 1421,
+      "firefox": 1318,
+      "webkit": 1396
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in class-padding\"]": {
+      "chromium": 1353,
+      "firefox": 1295,
+      "webkit": 1533
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in display-block\"]": {
+      "chromium": 1407,
+      "firefox": 2503,
+      "webkit": 1881
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in display-flex\"]": {
+      "chromium": 1186,
+      "firefox": 3188,
+      "webkit": 1638
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in display-grid\"]": {
+      "chromium": 1343,
+      "firefox": 2315,
+      "webkit": 1582
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in fixed\"]": {
+      "chromium": 1347,
+      "firefox": 2290,
+      "webkit": 1392
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in flex\"]": {
+      "chromium": 1430,
+      "firefox": 1194,
+      "webkit": 1464
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in grid\"]": {
+      "chromium": 1279,
+      "firefox": 1447,
+      "webkit": 2751
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in min-height\"]": {
+      "firefox": 1868,
+      "webkit": 1562
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in padding-border-box\"]": {
+      "chromium": 1290,
+      "firefox": 1597,
+      "webkit": 1346
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in padding-content-box\"]": {
+      "chromium": 1401,
+      "firefox": 1392,
+      "webkit": 1626
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in plain\"]": {
+      "chromium": 1369,
+      "webkit": 1628
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in relative\"]": {
+      "chromium": 1224,
+      "firefox": 1629,
+      "webkit": 1193
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in static-padding-min-height\"]": {
+      "chromium": 1203,
+      "firefox": 1858,
+      "webkit": 2119
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in static\"]": {
+      "chromium": 1172,
+      "firefox": 1298,
+      "webkit": 1649
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in sticky\"]": {
+      "chromium": 1573,
+      "webkit": 2422
+    },
+    "[\"chart-layout.spec.ts\",\"canvas preserves chart geometry in transform\"]": {
+      "chromium": 1363,
+      "webkit": 2027
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in absolute\"]": {
+      "chromium": 1391,
+      "firefox": 1561,
+      "webkit": 1407
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in class-padding\"]": {
+      "chromium": 2022,
+      "firefox": 1357
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in display-block\"]": {
+      "chromium": 1254,
+      "webkit": 1579
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in display-flex\"]": {
+      "chromium": 1470,
+      "firefox": 1799,
+      "webkit": 1438
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in display-grid\"]": {
+      "chromium": 1571,
+      "firefox": 2041,
+      "webkit": 1624
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in fixed\"]": {
+      "chromium": 827,
+      "firefox": 1885,
+      "webkit": 1420
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in flex\"]": {
+      "chromium": 1326,
+      "firefox": 2874,
+      "webkit": 1561
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in grid\"]": {
+      "chromium": 1239,
+      "firefox": 2178,
+      "webkit": 1568
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in min-height\"]": {
+      "chromium": 1407,
+      "firefox": 2105,
+      "webkit": 1461
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in padding-border-box\"]": {
+      "chromium": 1213,
+      "firefox": 1543,
+      "webkit": 1442
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in padding-content-box\"]": {
+      "chromium": 1338,
+      "firefox": 1947,
+      "webkit": 1449
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in plain\"]": {
+      "chromium": 1504,
+      "firefox": 1678,
+      "webkit": 1720
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in relative\"]": {
+      "chromium": 1352,
+      "firefox": 1601,
+      "webkit": 1780
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in static-padding-min-height\"]": {
+      "chromium": 1394,
+      "firefox": 1750,
+      "webkit": 1282
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in static\"]": {
+      "chromium": 1420,
+      "firefox": 2160,
+      "webkit": 1666
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in sticky\"]": {
+      "chromium": 1327,
+      "firefox": 1625,
+      "webkit": 1866
+    },
+    "[\"chart-layout.spec.ts\",\"svg preserves chart geometry in transform\"]": {
+      "chromium": 1203,
+      "firefox": 1538,
+      "webkit": 1800
+    },
+    "[\"chart-slots.spec.ts\",\"default slot fills min-height charts, receives clicks and survives theme recreation\"]": {
+      "chromium": 923,
+      "firefox": 928,
+      "webkit": 1190
+    },
+    "[\"chart-slots.spec.ts\",\"default slot renders above a Canvas chart without changing its dimensions\"]": {
+      "chromium": 479,
+      "firefox": 953,
+      "webkit": 862
+    },
+    "[\"empty-slots.spec.ts\",\"area 基础面积图（状态示例） empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 1813,
+      "firefox": 5597,
+      "webkit": 3397
+    },
+    "[\"empty-slots.spec.ts\",\"area 堆叠面积图（状态示例） empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 3507,
+      "firefox": 2384,
+      "webkit": 3603
+    },
+    "[\"empty-slots.spec.ts\",\"area 平滑面积图 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2150,
+      "firefox": 3821,
+      "webkit": 3304
+    },
+    "[\"empty-slots.spec.ts\",\"bar 分组柱状图-横向 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2598,
+      "firefox": 3925,
+      "webkit": 6220
+    },
+    "[\"empty-slots.spec.ts\",\"bar 分组柱状图-竖向 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2215,
+      "firefox": 3187,
+      "webkit": 6125
+    },
+    "[\"empty-slots.spec.ts\",\"bar 基础柱状图-横向 empty slot fills the chart and preserves its instance\"]": {
+      "firefox": 4432,
+      "webkit": 4420
+    },
+    "[\"empty-slots.spec.ts\",\"bar 基础柱状图-横向上方 empty slot fills the chart and preserves its instance\"]": {
+      "firefox": 4163,
+      "webkit": 6541
+    },
+    "[\"empty-slots.spec.ts\",\"bar 基础柱状图-竖向 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2932,
+      "firefox": 4987,
+      "webkit": 5798
+    },
+    "[\"empty-slots.spec.ts\",\"bar 堆叠柱状图-横向 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2541,
+      "firefox": 3902,
+      "webkit": 4163
+    },
+    "[\"empty-slots.spec.ts\",\"bar 堆叠柱状图-竖向 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2039,
+      "firefox": 4725,
+      "webkit": 3400
+    },
+    "[\"empty-slots.spec.ts\",\"gauge 分段仪表盘 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2923,
+      "firefox": 4112,
+      "webkit": 3591
+    },
+    "[\"empty-slots.spec.ts\",\"gauge 基础数值型 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2392,
+      "firefox": 2979,
+      "webkit": 3375
+    },
+    "[\"empty-slots.spec.ts\",\"gauge 纯状态型 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2167,
+      "firefox": 3176,
+      "webkit": 3692
+    },
+    "[\"empty-slots.spec.ts\",\"line 双系列平滑折线图 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2264,
+      "firefox": 3855,
+      "webkit": 3540
+    },
+    "[\"empty-slots.spec.ts\",\"line 基础平滑折线图 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2358,
+      "firefox": 4322,
+      "webkit": 4211
+    },
+    "[\"empty-slots.spec.ts\",\"line 基础折线图 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2311,
+      "firefox": 4691,
+      "webkit": 4390
+    },
+    "[\"empty-slots.spec.ts\",\"line 多系列折线图 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2632,
+      "firefox": 4925,
+      "webkit": 3983
+    },
+    "[\"empty-slots.spec.ts\",\"line 流量对比折线图 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2747,
+      "firefox": 2870,
+      "webkit": 3883
+    },
+    "[\"empty-slots.spec.ts\",\"liquid-fill 基础型 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2439,
+      "firefox": 3082,
+      "webkit": 3514
+    },
+    "[\"empty-slots.spec.ts\",\"map 密度型 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 3404,
+      "firefox": 5146,
+      "webkit": 5739
+    },
+    "[\"empty-slots.spec.ts\",\"map 状态型 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 4369,
+      "firefox": 4918,
+      "webkit": 4170
+    },
+    "[\"empty-slots.spec.ts\",\"map 飞线型 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 3464,
+      "firefox": 4089,
+      "webkit": 5001
+    },
+    "[\"empty-slots.spec.ts\",\"pie 卡片环形图 empty slot fills the chart and preserves its instance\"]": {
+      "firefox": 4624,
+      "webkit": 5400
+    },
+    "[\"empty-slots.spec.ts\",\"pie 图例自定义 Formatter empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2973,
+      "firefox": 4830,
+      "webkit": 7287
+    },
+    "[\"empty-slots.spec.ts\",\"pie 多列图例 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 3188,
+      "firefox": 6405,
+      "webkit": 4831
+    },
+    "[\"empty-slots.spec.ts\",\"pie 实心饼图 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 4182,
+      "firefox": 5078,
+      "webkit": 3861
+    },
+    "[\"empty-slots.spec.ts\",\"pie 玫瑰图 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 4327,
+      "firefox": 4725,
+      "webkit": 4622
+    },
+    "[\"empty-slots.spec.ts\",\"pie 环形图 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 3566,
+      "firefox": 4847,
+      "webkit": 4348
+    },
+    "[\"empty-slots.spec.ts\",\"radar 基础型 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2614,
+      "firefox": 3485,
+      "webkit": 3599
+    },
+    "[\"empty-slots.spec.ts\",\"word-cloud 分类矩形标签 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2317,
+      "firefox": 2928,
+      "webkit": 3067
+    },
+    "[\"empty-slots.spec.ts\",\"word-cloud 文字词云 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 2483,
+      "firefox": 2836
+    },
+    "[\"empty-slots.spec.ts\",\"word-cloud 气泡云 empty slot fills the chart and preserves its instance\"]": {
+      "chromium": 1807,
+      "firefox": 2911
+    },
+    "[\"gauge-demo-controls.spec.ts\",\"gauge basic demo supports sizes, zero and request states\"]": {
+      "chromium": 4035,
+      "webkit": 4584
+    },
+    "[\"gauge-demo-controls.spec.ts\",\"gauge business scenarios and responsive layout\"]": {
+      "firefox": 1867,
+      "webkit": 1930
+    },
+    "[\"gauge-demo-controls.spec.ts\",\"gauge segmented demo supports sizes, zero and request states\"]": {
+      "chromium": 3498,
+      "firefox": 4182,
+      "webkit": 4652
+    },
+    "[\"gauge-demo-controls.spec.ts\",\"gauge status demo supports sizes, zero and request states\"]": {
+      "chromium": 3896,
+      "firefox": 5053,
+      "webkit": 5232
+    },
+    "[\"liquid-fill-demo-controls.spec.ts\",\"additional liquid fill examples render and animated waves change shape\"]": {
+      "chromium": 2152,
+      "firefox": 1853,
+      "webkit": 3653
+    },
+    "[\"liquid-fill-demo-controls.spec.ts\",\"liquid fill handles empty, reload and loading states\"]": {
+      "chromium": 2559,
+      "firefox": 4309,
+      "webkit": 2978
+    },
+    "[\"liquid-fill-demo-controls.spec.ts\",\"liquid fill updates values 0 to 50 without remounting\"]": {
+      "chromium": 1543,
+      "firefox": 1443,
+      "webkit": 2972
+    },
+    "[\"liquid-fill-demo-controls.spec.ts\",\"liquid fill updates values 20 to 0 to 100 without remounting\"]": {
+      "chromium": 1993,
+      "firefox": 2487,
+      "webkit": 2874
+    },
+    "[\"liquid-fill-demo-controls.spec.ts\",\"liquid fill updates values 80 to 92 to 0 without remounting\"]": {
+      "chromium": 2225,
+      "firefox": 2250,
+      "webkit": 2956
+    },
+    "[\"loading.spec.ts\",\"all loading illustrations render, adapt to dark mode, and work before data arrives\"]": {
+      "chromium": 2013,
+      "firefox": 2319,
+      "webkit": 2378
+    },
+    "[\"loading.spec.ts\",\"loading preserves application positioning, default icons, and blocks legend wheel paging\"]": {
+      "chromium": 2664,
+      "firefox": 2986,
+      "webkit": 3940
+    },
+    "[\"loading.spec.ts\",\"loading preserves zoom, legend selection and instances through repeated toggles and resize\"]": {
+      "chromium": 3332,
+      "firefox": 4382,
+      "webkit": 4240
+    },
+    "[\"loading.spec.ts\",\"useChart demo toggles the generic loading state without replacing the chart\"]": {
+      "firefox": 2451,
+      "webkit": 2343
+    },
+    "[\"map-demo-controls.spec.ts\",\"core map example renders and component menu labels preserve navigation\"]": {
+      "chromium": 2076,
+      "firefox": 3696,
+      "webkit": 3479
+    },
+    "[\"map-demo-controls.spec.ts\",\"密度型 recovers data states on 世界地图 without replacing its instance\"]": {
+      "chromium": 3059,
+      "firefox": 3979,
+      "webkit": 3586
+    },
+    "[\"map-demo-controls.spec.ts\",\"密度型 recovers data states on 中国地图 without replacing its instance\"]": {
+      "chromium": 3173,
+      "firefox": 3141,
+      "webkit": 3055
+    },
+    "[\"map-demo-controls.spec.ts\",\"状态型 recovers data states on 世界地图 without replacing its instance\"]": {
+      "chromium": 3316,
+      "firefox": 3631,
+      "webkit": 6268
+    },
+    "[\"map-demo-controls.spec.ts\",\"状态型 recovers data states on 中国地图 without replacing its instance\"]": {
+      "chromium": 3288,
+      "firefox": 3225,
+      "webkit": 5577
+    },
+    "[\"map-demo-controls.spec.ts\",\"飞线型 recovers data states on 世界地图 without replacing its instance\"]": {
+      "chromium": 7069,
+      "firefox": 3687,
+      "webkit": 7625
+    },
+    "[\"map-demo-controls.spec.ts\",\"飞线型 recovers data states on 中国地图 without replacing its instance\"]": {
+      "chromium": 2844,
+      "firefox": 4167,
+      "webkit": 6424
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown animates region clicks and return navigation\"]": {
+      "chromium": 7766,
+      "firefox": 10944,
+      "webkit": 8449
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown commits the latest region when a theme change rebuilds the chart mid-transition\"]": {
+      "chromium": 3471,
+      "firefox": 3966,
+      "webkit": 4388
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown geometry and data\",\"map drilldown links real marker clicks with the cascader\"]": {
+      "chromium": 4198,
+      "firefox": 3067,
+      "webkit": 4368
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown geometry and data\",\"map drilldown regenerates status data and navigates between districts and provinces\"]": {
+      "chromium": 3664,
+      "firefox": 4356,
+      "webkit": 5610
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown geometry and data\",\"map drilldown resolves alternate district codes and recovers from missing boundaries\"]": {
+      "chromium": 2420,
+      "firefox": 3784,
+      "webkit": 5164
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown geometry and data\",\"map drilldown restores municipality geometry after direct district selection\"]": {
+      "chromium": 3406,
+      "firefox": 2863,
+      "webkit": 4613
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown geometry and data\",\"map drilldown skips municipality groups for 上海市 黄浦区\"]": {
+      "chromium": 3543,
+      "firefox": 6557,
+      "webkit": 4668
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown geometry and data\",\"map drilldown skips municipality groups for 北京市 东城区\"]": {
+      "chromium": 3459,
+      "firefox": 3733,
+      "webkit": 5525
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown geometry and data\",\"map drilldown skips municipality groups for 天津市 和平区\"]": {
+      "chromium": 3796,
+      "firefox": 3822,
+      "webkit": 5503
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown geometry and data\",\"map drilldown skips municipality groups for 重庆市 城口县\"]": {
+      "chromium": 3307,
+      "webkit": 6048
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown geometry and data\",\"map drilldown skips municipality groups for 重庆市 渝中区\"]": {
+      "chromium": 3933,
+      "firefox": 5344,
+      "webkit": 5589
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown ignores an older map response after selecting another region\"]": {
+      "chromium": 4771,
+      "firefox": 4232,
+      "webkit": 5490
+    },
+    "[\"map-demo-drilldown.spec.ts\",\"map drilldown keeps a slow request covered until the destination map is ready\"]": {
+      "chromium": 2751,
+      "firefox": 3149,
+      "webkit": 4555
+    },
+    "[\"map-demo-state.spec.ts\",\"map density china applies geometry, values and zero-state colors\"]": {
+      "chromium": 3411,
+      "firefox": 2840,
+      "webkit": 3452
+    },
+    "[\"map-demo-state.spec.ts\",\"map density world applies geometry, values and zero-state colors\"]": {
+      "chromium": 2914,
+      "firefox": 3305,
+      "webkit": 3117
+    },
+    "[\"map-demo-state.spec.ts\",\"map lines china applies geometry, values and zero-state colors\"]": {
+      "chromium": 1678,
+      "firefox": 3681,
+      "webkit": 4552
+    },
+    "[\"map-demo-state.spec.ts\",\"map lines world applies geometry, values and zero-state colors\"]": {
+      "chromium": 1854,
+      "firefox": 3299,
+      "webkit": 5600
+    },
+    "[\"map-demo-state.spec.ts\",\"map status china applies geometry, values and zero-state colors\"]": {
+      "chromium": 3620,
+      "firefox": 3832
+    },
+    "[\"map-demo-state.spec.ts\",\"map status world applies geometry, values and zero-state colors\"]": {
+      "chromium": 3080,
+      "firefox": 2975,
+      "webkit": 5766
+    },
+    "[\"pages.spec.ts\",\"Pages fallback preserves deep links, query parameters and navigation\"]": {
+      "chromium": 4444,
+      "firefox": 5313
+    },
+    "[\"pie-basic.spec.ts\",\"all nine alignment positions update reactively without recreating the chart\"]": {
+      "chromium": 1526,
+      "firefox": 2111,
+      "webkit": 2560
+    },
+    "[\"pie-basic.spec.ts\",\"automatic pie expands into freed space and shrinks when the legend returns\"]": {
+      "chromium": 1155,
+      "firefox": 1551,
+      "webkit": 1960
+    },
+    "[\"pie-basic.spec.ts\",\"automatic pie preserves the original Basic presentation with explicit legacy styles\"]": {
+      "firefox": 2296,
+      "webkit": 2553
+    },
+    "[\"pie-basic.spec.ts\",\"built-in pie retains interaction and cleanly switches to an explicit layout\"]": {
+      "chromium": 2172,
+      "firefox": 2236,
+      "webkit": 2157
+    },
+    "[\"pie-basic.spec.ts\",\"hidden content, ring/rose shapes and crowded layouts remain responsive\"]": {
+      "chromium": 2723,
+      "firefox": 2606,
+      "webkit": 3252
+    },
+    "[\"pie-basic.spec.ts\",\"native presentation updates retain the instance and legend selection\"]": {
+      "chromium": 1375,
+      "firefox": 1377,
+      "webkit": 1636
+    },
+    "[\"pie-dark-hover.spec.ts\",\"dark pie legend tooltip supports missing data\"]": {
+      "chromium": 2263,
+      "firefox": 2686,
+      "webkit": 2863
+    },
+    "[\"pie-dark-hover.spec.ts\",\"dark pie legend tooltip supports risk details\"]": {
+      "chromium": 2286,
+      "firefox": 2547,
+      "webkit": 3200
+    },
+    "[\"pie-dark-hover.spec.ts\",\"九宫格对齐 sector tooltip follows dark and light themes\"]": {
+      "firefox": 3889,
+      "webkit": 5431
+    },
+    "[\"pie-dark-hover.spec.ts\",\"卡片环形图 sector tooltip follows dark and light themes\"]": {
+      "chromium": 2662,
+      "firefox": 3366
+    },
+    "[\"pie-dark-hover.spec.ts\",\"图例自定义 Formatter sector tooltip follows dark and light themes\"]": {
+      "firefox": 3376,
+      "webkit": 5271
+    },
+    "[\"pie-dark-hover.spec.ts\",\"多列图例 sector tooltip follows dark and light themes\"]": {
+      "chromium": 3117,
+      "firefox": 3265,
+      "webkit": 5059
+    },
+    "[\"pie-dark-hover.spec.ts\",\"大尺寸：基础形态与加载 sector tooltip follows dark and light themes\"]": {
+      "chromium": 3481,
+      "firefox": 4527,
+      "webkit": 6181
+    },
+    "[\"pie-dark-hover.spec.ts\",\"大尺寸：多层装饰环图 sector tooltip follows dark and light themes\"]": {
+      "firefox": 3360,
+      "webkit": 5883
+    },
+    "[\"pie-dark-hover.spec.ts\",\"大尺寸：风险分布 sector tooltip follows dark and light themes\"]": {
+      "chromium": 3425,
+      "firefox": 3205,
+      "webkit": 6988
+    },
+    "[\"pie-dark-hover.spec.ts\",\"实心饼图 sector tooltip follows dark and light themes\"]": {
+      "chromium": 3467,
+      "firefox": 3382,
+      "webkit": 6366
+    },
+    "[\"pie-dark-hover.spec.ts\",\"形态与自适应 sector tooltip follows dark and light themes\"]": {
+      "chromium": 4116,
+      "firefox": 3721,
+      "webkit": 5688
+    },
+    "[\"pie-dark-hover.spec.ts\",\"玫瑰图 sector tooltip follows dark and light themes\"]": {
+      "chromium": 2897,
+      "firefox": 6033,
+      "webkit": 5174
+    },
+    "[\"pie-dark-hover.spec.ts\",\"环形图 sector tooltip follows dark and light themes\"]": {
+      "chromium": 3666,
+      "firefox": 4516
+    },
+    "[\"pie-dark-hover.spec.ts\",\"轻量卡片环形图 sector tooltip follows dark and light themes\"]": {
+      "chromium": 3200,
+      "firefox": 3427,
+      "webkit": 5135
+    },
+    "[\"pie-demo-controls.spec.ts\",\"iDux responsive controls change both dimensions and keep large examples at the end\"]": {
+      "chromium": 3521,
+      "firefox": 4377,
+      "webkit": 5022
+    },
+    "[\"pie-demo-controls.spec.ts\",\"large pie demos switch shapes and loading and show business tooltips\"]": {
+      "chromium": 2640,
+      "firefox": 4120,
+      "webkit": 4727
+    },
+    "[\"pie-demo-controls.spec.ts\",\"lightweight card tooltip uses 12px text\"]": {
+      "chromium": 2460,
+      "firefox": 1846,
+      "webkit": 2877
+    },
+    "[\"pie-demo-controls.spec.ts\",\"merged pie examples switch totals without remounting or leaving stale text\"]": {
+      "firefox": 5786,
+      "webkit": 4425
+    },
+    "[\"pie-demo-controls.spec.ts\",\"multi-column legend paging icons align with the values\"]": {
+      "chromium": 2744,
+      "firefox": 4575,
+      "webkit": 4672
+    },
+    "[\"pie-demo-controls.spec.ts\",\"multi-column legend updates default row spacing when category count changes\"]": {
+      "firefox": 3350,
+      "webkit": 4967
+    },
+    "[\"pie-demo-controls.spec.ts\",\"single-column legend shares compact paging controls and pages both ways\"]": {
+      "chromium": 5630,
+      "firefox": 6026
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at bottom-center, area\"]": {
+      "firefox": 4081,
+      "webkit": 4630
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at bottom-center, radius\"]": {
+      "chromium": 5575,
+      "firefox": 4365,
+      "webkit": 4052
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at bottom-end, area\"]": {
+      "chromium": 5416,
+      "firefox": 4291,
+      "webkit": 3935
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at bottom-end, radius\"]": {
+      "chromium": 5375,
+      "firefox": 4080,
+      "webkit": 4133
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at bottom-start, area\"]": {
+      "chromium": 5593,
+      "webkit": 3959
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at bottom-start, radius\"]": {
+      "chromium": 5697,
+      "firefox": 4690,
+      "webkit": 4098
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at center-end, area\"]": {
+      "chromium": 4545,
+      "firefox": 3679,
+      "webkit": 3856
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at center-end, radius\"]": {
+      "chromium": 5183,
+      "firefox": 4256
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at center-start, area\"]": {
+      "chromium": 6083,
+      "firefox": 3871,
+      "webkit": 3995
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at center-start, radius\"]": {
+      "chromium": 5102,
+      "firefox": 4355
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at center, area\"]": {
+      "chromium": 4901,
+      "firefox": 4053,
+      "webkit": 3832
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at center, radius\"]": {
+      "chromium": 5490,
+      "firefox": 3718,
+      "webkit": 4262
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at top-center, area\"]": {
+      "chromium": 5628,
+      "firefox": 4043,
+      "webkit": 4018
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at top-center, radius\"]": {
+      "chromium": 5534,
+      "firefox": 4438,
+      "webkit": 4137
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at top-end, area\"]": {
+      "chromium": 5705,
+      "firefox": 4349,
+      "webkit": 4032
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at top-end, radius\"]": {
+      "chromium": 5855,
+      "firefox": 4033,
+      "webkit": 4296
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at top-start, area\"]": {
+      "chromium": 5807,
+      "firefox": 4623,
+      "webkit": 4084
+    },
+    "[\"pie-hover.spec.ts\",\"rose hover stays inside at top-start, radius\"]": {
+      "chromium": 5935,
+      "firefox": 4117,
+      "webkit": 4042
+    },
+    "[\"pie-layout.spec.ts\",\"legend reduces columns without losing names or clipping at 450px, and restores them on resize\"]": {
+      "chromium": 1805,
+      "firefox": 2819,
+      "webkit": 2191
+    },
+    "[\"pie-layout.spec.ts\",\"rose defaults render a transparent 32px hole and a bordered 28px gradient circle\"]": {
+      "chromium": 1903,
+      "firefox": 4907,
+      "webkit": 2103
+    },
+    "[\"pie-variants.spec.ts\",\"BasicTotal renders the revised layout and retains category positions across states\"]": {
+      "chromium": 3415,
+      "firefox": 3952,
+      "webkit": 3367
+    },
+    "[\"pie-variants.spec.ts\",\"CardLightweight renders the revised layout and retains category positions across states\"]": {
+      "chromium": 672,
+      "firefox": 1320,
+      "webkit": 1491
+    },
+    "[\"pie-variants.spec.ts\",\"CardPie renders the revised layout and retains category positions across states\"]": {
+      "chromium": 2983,
+      "firefox": 3431,
+      "webkit": 3627
+    },
+    "[\"pie-variants.spec.ts\",\"LegendColumns renders the revised layout and retains category positions across states\"]": {
+      "chromium": 3175,
+      "firefox": 4040,
+      "webkit": 3891
+    },
+    "[\"pie-variants.spec.ts\",\"LegendPercentage renders the revised layout and retains category positions across states\"]": {
+      "chromium": 2869,
+      "firefox": 3527,
+      "webkit": 3698
+    },
+    "[\"pie-variants.spec.ts\",\"multi-column legend renders category counts 1 through 5\"]": {
+      "chromium": 1214,
+      "firefox": 2482,
+      "webkit": 2671
+    },
+    "[\"pie-variants.spec.ts\",\"multi-column legend renders category counts 11 through 15\"]": {
+      "chromium": 1343,
+      "firefox": 2096,
+      "webkit": 2278
+    },
+    "[\"pie-variants.spec.ts\",\"multi-column legend renders category counts 16 through 20\"]": {
+      "firefox": 1434,
+      "webkit": 2657
+    },
+    "[\"pie-variants.spec.ts\",\"multi-column legend renders category counts 6 through 10\"]": {
+      "firefox": 2111,
+      "webkit": 2456
+    },
+    "[\"pie-variants.spec.ts\",\"multi-column paging leaves the first eight categories fixed and recovers after shrinking\"]": {
+      "chromium": 2319,
+      "firefox": 2370
+    },
+    "[\"pie-variants.spec.ts\",\"RingExternal renders the revised layout and retains category positions across states\"]": {
+      "firefox": 3194,
+      "webkit": 3877
+    },
+    "[\"pie-variants.spec.ts\",\"RingPie renders the revised layout and retains category positions across states\"]": {
+      "chromium": 3005,
+      "firefox": 3246,
+      "webkit": 3424
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar default tooltip uses the shared chart title and value rows\"]": {
+      "chromium": 1374,
+      "firefox": 1232,
+      "webkit": 1678
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar demo cancels pending reload and toggles loading\"]": {
+      "chromium": 1899,
+      "firefox": 2801,
+      "webkit": 2323
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar demo handles zero, empty and reload\"]": {
+      "chromium": 2230,
+      "firefox": 3002,
+      "webkit": 2848
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar demo switches grid, shapes and spacing\"]": {
+      "chromium": 2880,
+      "firefox": 4318,
+      "webkit": 3442
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar demo updates dimension counts 10 to 9\"]": {
+      "chromium": 2811,
+      "firefox": 2554,
+      "webkit": 2683
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar demo updates dimension counts 12 to 11\"]": {
+      "chromium": 2426,
+      "firefox": 3697,
+      "webkit": 3207
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar demo updates dimension counts 4 to 3\"]": {
+      "chromium": 3005,
+      "firefox": 2463
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar demo updates dimension counts 6 to 5\"]": {
+      "chromium": 2428,
+      "firefox": 3560,
+      "webkit": 3113
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar demo updates dimension counts 8 to 7\"]": {
+      "firefox": 2469,
+      "webkit": 3262
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar demo updates object counts\"]": {
+      "chromium": 4535,
+      "firefox": 3903,
+      "webkit": 4061
+    },
+    "[\"radar-demo-controls.spec.ts\",\"radar examples demonstrate independent ranges, loading and custom options\"]": {
+      "chromium": 1174,
+      "firefox": 2127,
+      "webkit": 2088
+    },
+    "[\"site-layout.spec.ts\",\"core documentation fits the content area at 1280px\"]": {
+      "chromium": 1221,
+      "firefox": 1899,
+      "webkit": 2258
+    },
+    "[\"site-layout.spec.ts\",\"core documentation fits the content area at 1920px\"]": {
+      "chromium": 1489,
+      "firefox": 1898,
+      "webkit": 2572
+    },
+    "[\"site-layout.spec.ts\",\"core documentation fits the content area at 768px\"]": {
+      "firefox": 2755,
+      "webkit": 2506
+    },
+    "[\"site-tabs.spec.ts\",\"an unavailable design tab falls back to rendered core demos and allows API selection\"]": {
+      "chromium": 1346,
+      "firefox": 1770,
+      "webkit": 2183
+    },
+    "[\"site-tabs.spec.ts\",\"an unknown tab falls back to rendered pie demos\"]": {
+      "firefox": 2776,
+      "webkit": 2478
+    },
+    "[\"site-tabs.spec.ts\",\"documentation API and design tabs preserve query parameters through reload\"]": {
+      "firefox": 3518,
+      "webkit": 5377
+    },
+    "[\"site-tabs.spec.ts\",\"documentation demos restore after browser history and reload\"]": {
+      "firefox": 6736,
+      "webkit": 5111
+    },
+    "[\"site-tabs.spec.ts\",\"documentation tab history survives reload and back/forward navigation\"]": {
+      "chromium": 2458,
+      "firefox": 3358,
+      "webkit": 3013
+    },
+    "[\"site-tabs.spec.ts\",\"tab deep links reset correctly across component navigation\"]": {
+      "chromium": 2291,
+      "firefox": 2775,
+      "webkit": 2590
+    },
+    "[\"site-theme.spec.ts\",\"area 基础面积图（状态示例） tooltips inherit dark surfaces\"]": {
+      "chromium": 3128,
+      "firefox": 3357,
+      "webkit": 3942
+    },
+    "[\"site-theme.spec.ts\",\"bar 基础柱状图-竖向 tooltips inherit dark surfaces\"]": {
+      "chromium": 3377,
+      "firefox": 4068,
+      "webkit": 6352
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on 0-guide/GettingStarted.page.md\"]": {
+      "chromium": 1425,
+      "firefox": 1813,
+      "webkit": 1865
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on 0-guide/Introdoction.page.md\"]": {
+      "firefox": 1160,
+      "webkit": 1591
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on components/area\"]": {
+      "chromium": 2137,
+      "firefox": 3556,
+      "webkit": 2946
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on components/bar\"]": {
+      "chromium": 2288,
+      "firefox": 2770,
+      "webkit": 4227
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on components/core\"]": {
+      "chromium": 2466,
+      "firefox": 2692,
+      "webkit": 2690
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on components/gauge\"]": {
+      "chromium": 1861,
+      "firefox": 3002,
+      "webkit": 2684
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on components/line\"]": {
+      "chromium": 2372,
+      "firefox": 3148,
+      "webkit": 4440
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on components/liquid-fill\"]": {
+      "chromium": 2340,
+      "firefox": 1910,
+      "webkit": 3706
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on components/map\"]": {
+      "chromium": 3153,
+      "firefox": 2510,
+      "webkit": 4797
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on components/pie\"]": {
+      "chromium": 2911,
+      "firefox": 4399,
+      "webkit": 3485
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on components/radar\"]": {
+      "chromium": 1902,
+      "webkit": 2351
+    },
+    "[\"site-theme.spec.ts\",\"dark theme renders content and restores light colors on components/word-cloud\"]": {
+      "chromium": 2605,
+      "firefox": 4019,
+      "webkit": 4351
+    },
+    "[\"site-theme.spec.ts\",\"invalid stored values follow the system\"]": {
+      "chromium": 1360,
+      "firefox": 911,
+      "webkit": 2865
+    },
+    "[\"site-theme.spec.ts\",\"line 基础折线图 tooltips inherit dark surfaces\"]": {
+      "chromium": 6137,
+      "firefox": 3222,
+      "webkit": 5052
+    },
+    "[\"site-theme.spec.ts\",\"loading illustration and mask follow dark and light themes\"]": {
+      "chromium": 1352,
+      "firefox": 1505,
+      "webkit": 2276
+    },
+    "[\"site-theme.spec.ts\",\"manual preferences synchronize across tabs and clearing storage restores the system\"]": {
+      "chromium": 3246,
+      "firefox": 3820,
+      "webkit": 7941
+    },
+    "[\"site-theme.spec.ts\",\"nine-position controls align the bottom row without recreating the chart\"]": {
+      "chromium": 1684,
+      "firefox": 2284,
+      "webkit": 3815
+    },
+    "[\"site-theme.spec.ts\",\"nine-position controls align the middle row without recreating the chart\"]": {
+      "chromium": 2104,
+      "firefox": 2939,
+      "webkit": 2931
+    },
+    "[\"site-theme.spec.ts\",\"nine-position controls align the top row without recreating the chart\"]": {
+      "firefox": 2188,
+      "webkit": 3930
+    },
+    "[\"site-theme.spec.ts\",\"nine-position controls follow iDux themes and support keyboard interaction\"]": {
+      "chromium": 4257,
+      "firefox": 5384,
+      "webkit": 6522
+    },
+    "[\"site-theme.spec.ts\",\"storage denial still allows a manual choice for the current page\"]": {
+      "firefox": 3384,
+      "webkit": 4628
+    },
+    "[\"site-theme.spec.ts\",\"system theme changes apply until a manual choice is made\"]": {
+      "chromium": 856,
+      "firefox": 1574,
+      "webkit": 1323
+    },
+    "[\"site-theme.spec.ts\",\"theme control follows system and persists manual choice at 1440px\"]": {
+      "chromium": 1709,
+      "firefox": 2973,
+      "webkit": 4105
+    },
+    "[\"site-theme.spec.ts\",\"theme control follows system and persists manual choice at 390px\"]": {
+      "chromium": 1907,
+      "firefox": 2341,
+      "webkit": 2753
+    },
+    "[\"site-theme.spec.ts\",\"theme control follows system and persists manual choice at 768px\"]": {
+      "firefox": 2604,
+      "webkit": 3588
+    },
+    "[\"special-plots.spec.ts\",\"special plots render, resize and clear stale data\"]": {
+      "chromium": 1191,
+      "firefox": 1432
+    },
+    "[\"tooltip-layout.spec.ts\",\"four-row tooltip escapes a small transformed clipping card and stays within viewport\"]": {
+      "chromium": 979,
+      "firefox": 1609,
+      "webkit": 1564
+    },
+    "[\"tooltip-layout.spec.ts\",\"fullscreen entry and exit keep the tooltip in the visible layer, then unmount removes its portal\"]": {
+      "chromium": 1593,
+      "firefox": 1417,
+      "webkit": 1435
+    },
+    "[\"tooltip-layout.spec.ts\",\"oversized content scrolls within the viewport without disappearing\"]": {
+      "chromium": 1053,
+      "firefox": 1264,
+      "webkit": 1238
+    },
+    "[\"tooltip-layout.spec.ts\",\"page and nested scrolling hide stale tooltips and hover uses the new coordinates\"]": {
+      "chromium": 1414,
+      "firefox": 1525,
+      "webkit": 1285
+    },
+    "[\"tooltip-layout.spec.ts\",\"single-row tooltips retain automatic placement\"]": {
+      "firefox": 1199,
+      "webkit": 962
+    },
+    "[\"tooltip-layout.spec.ts\",\"viewport edges and scaled grid cards use visible coordinates\"]": {
+      "chromium": 581,
+      "firefox": 1168,
+      "webkit": 1171
+    },
+    "[\"visual.spec.ts\",\"area basic dark demo visual baseline\"]": {
+      "chromium": 1158,
+      "firefox": 1383,
+      "webkit": 1583
+    },
+    "[\"visual.spec.ts\",\"area basic light demo visual baseline\"]": {
+      "firefox": 1043,
+      "webkit": 1618
+    },
+    "[\"visual.spec.ts\",\"bar above dark demo visual baseline\"]": {
+      "firefox": 1149,
+      "webkit": 1638
+    },
+    "[\"visual.spec.ts\",\"bar above light demo visual baseline\"]": {
+      "chromium": 1234,
+      "firefox": 1419,
+      "webkit": 1644
+    },
+    "[\"visual.spec.ts\",\"bar basic dark demo visual baseline\"]": {
+      "chromium": 1153,
+      "firefox": 1033,
+      "webkit": 1598
+    },
+    "[\"visual.spec.ts\",\"bar basic light demo visual baseline\"]": {
+      "firefox": 1247,
+      "webkit": 1604
+    },
+    "[\"visual.spec.ts\",\"bar hover tooltip excludes the helper series and preserves appearance\"]": {
+      "chromium": 1200,
+      "firefox": 1606,
+      "webkit": 1661
+    },
+    "[\"visual.spec.ts\",\"bar 堆叠柱状图 appearance\"]": {
+      "chromium": 1147,
+      "firefox": 1351,
+      "webkit": 1327
+    },
+    "[\"visual.spec.ts\",\"bar 简单的鼠标经过显示条纹 appearance\"]": {
+      "chromium": 892,
+      "firefox": 1239,
+      "webkit": 1338
+    },
+    "[\"visual.spec.ts\",\"bullet above dark demo visual baseline\"]": {
+      "chromium": 1731,
+      "firefox": 1206,
+      "webkit": 1667
+    },
+    "[\"visual.spec.ts\",\"bullet above light demo visual baseline\"]": {
+      "chromium": 1017,
+      "firefox": 1081,
+      "webkit": 1692
+    },
+    "[\"visual.spec.ts\",\"bullet grouped dark demo visual baseline\"]": {
+      "chromium": 1456,
+      "firefox": 1636,
+      "webkit": 1548
+    },
+    "[\"visual.spec.ts\",\"bullet grouped light demo visual baseline\"]": {
+      "chromium": 1170,
+      "firefox": 1194,
+      "webkit": 1372
+    },
+    "[\"visual.spec.ts\",\"bullet segmented dark demo visual baseline\"]": {
+      "chromium": 1316,
+      "firefox": 1547,
+      "webkit": 1436
+    },
+    "[\"visual.spec.ts\",\"bullet segmented light demo visual baseline\"]": {
+      "chromium": 1232,
+      "firefox": 985,
+      "webkit": 1368
+    },
+    "[\"visual.spec.ts\",\"bullet single dark demo visual baseline\"]": {
+      "chromium": 1233,
+      "firefox": 1071,
+      "webkit": 1511
+    },
+    "[\"visual.spec.ts\",\"bullet single light demo visual baseline\"]": {
+      "chromium": 1423,
+      "firefox": 1162,
+      "webkit": 1470
+    },
+    "[\"visual.spec.ts\",\"gauge basic dark demo visual baseline\"]": {
+      "chromium": 1317,
+      "firefox": 1257,
+      "webkit": 1328
+    },
+    "[\"visual.spec.ts\",\"gauge basic light demo visual baseline\"]": {
+      "chromium": 1262,
+      "firefox": 1573,
+      "webkit": 1406
+    },
+    "[\"visual.spec.ts\",\"gauge segmented dark demo visual baseline\"]": {
+      "firefox": 1435,
+      "webkit": 1508
+    },
+    "[\"visual.spec.ts\",\"gauge segmented light demo visual baseline\"]": {
+      "chromium": 1105,
+      "firefox": 1276,
+      "webkit": 1529
+    },
+    "[\"visual.spec.ts\",\"gauge status dark demo visual baseline\"]": {
+      "chromium": 1149,
+      "webkit": 1577
+    },
+    "[\"visual.spec.ts\",\"gauge status light demo visual baseline\"]": {
+      "chromium": 1166,
+      "firefox": 1275,
+      "webkit": 1522
+    },
+    "[\"visual.spec.ts\",\"line basic dark demo visual baseline\"]": {
+      "chromium": 1196,
+      "firefox": 1170,
+      "webkit": 1527
+    },
+    "[\"visual.spec.ts\",\"line basic light demo visual baseline\"]": {
+      "chromium": 1057,
+      "firefox": 1434,
+      "webkit": 1570
+    },
+    "[\"visual.spec.ts\",\"liquid-fill basic dark demo visual baseline\"]": {
+      "firefox": 1935,
+      "webkit": 1493
+    },
+    "[\"visual.spec.ts\",\"liquid-fill basic light demo visual baseline\"]": {
+      "chromium": 1238,
+      "firefox": 1945,
+      "webkit": 1553
+    },
+    "[\"visual.spec.ts\",\"map density dark demo visual baseline\"]": {
+      "chromium": 1761,
+      "firefox": 1710,
+      "webkit": 2437
+    },
+    "[\"visual.spec.ts\",\"map density light demo visual baseline\"]": {
+      "chromium": 1952,
+      "firefox": 1756,
+      "webkit": 1936
+    },
+    "[\"visual.spec.ts\",\"map density world dark demo visual baseline\"]": {
+      "chromium": 1642,
+      "firefox": 2202,
+      "webkit": 2152
+    },
+    "[\"visual.spec.ts\",\"map density world light demo visual baseline\"]": {
+      "chromium": 1519,
+      "firefox": 1367,
+      "webkit": 2294
+    },
+    "[\"visual.spec.ts\",\"map lines china dark demo visual baseline\"]": {
+      "chromium": 2115,
+      "firefox": 3215,
+      "webkit": 3070
+    },
+    "[\"visual.spec.ts\",\"map lines china light demo visual baseline\"]": {
+      "chromium": 2198,
+      "firefox": 2697,
+      "webkit": 4335
+    },
+    "[\"visual.spec.ts\",\"map lines dark demo visual baseline\"]": {
+      "chromium": 1716,
+      "firefox": 1876,
+      "webkit": 4314
+    },
+    "[\"visual.spec.ts\",\"map lines light demo visual baseline\"]": {
+      "chromium": 1670,
+      "firefox": 2087,
+      "webkit": 4297
+    },
+    "[\"visual.spec.ts\",\"map status dark demo visual baseline\"]": {
+      "chromium": 1852,
+      "firefox": 1424,
+      "webkit": 2642
+    },
+    "[\"visual.spec.ts\",\"map status light demo visual baseline\"]": {
+      "firefox": 2139,
+      "webkit": 2892
+    },
+    "[\"visual.spec.ts\",\"map status world dark demo visual baseline\"]": {
+      "firefox": 2307,
+      "webkit": 4054
+    },
+    "[\"visual.spec.ts\",\"map status world light demo visual baseline\"]": {
+      "chromium": 1642,
+      "firefox": 1857,
+      "webkit": 4601
+    },
+    "[\"visual.spec.ts\",\"pie basic dark demo visual baseline\"]": {
+      "chromium": 1203,
+      "firefox": 1205,
+      "webkit": 1607
+    },
+    "[\"visual.spec.ts\",\"pie basic light demo visual baseline\"]": {
+      "chromium": 1404,
+      "firefox": 1302
+    },
+    "[\"visual.spec.ts\",\"pie 风险用户数 appearance\"]": {
+      "chromium": 1145,
+      "firefox": 1158,
+      "webkit": 2414
+    },
+    "[\"visual.spec.ts\",\"radar basic dark demo visual baseline\"]": {
+      "chromium": 1198,
+      "webkit": 1798
+    },
+    "[\"visual.spec.ts\",\"radar basic light demo visual baseline\"]": {
+      "chromium": 1434,
+      "firefox": 1151,
+      "webkit": 1348
+    },
+    "[\"visual.spec.ts\",\"single-series area keeps its fitted stripe during hover\"]": {
+      "chromium": 1433,
+      "firefox": 2059,
+      "webkit": 2924
+    },
+    "[\"visual.spec.ts\",\"word-cloud circle dark demo visual baseline\"]": {
+      "firefox": 1698,
+      "webkit": 1726
+    },
+    "[\"visual.spec.ts\",\"word-cloud circle light demo visual baseline\"]": {
+      "chromium": 1390,
+      "firefox": 1241,
+      "webkit": 1762
+    },
+    "[\"visual.spec.ts\",\"word-cloud overlap dark demo visual baseline\"]": {
+      "chromium": 1171,
+      "firefox": 1763,
+      "webkit": 1619
+    },
+    "[\"visual.spec.ts\",\"word-cloud overlap light demo visual baseline\"]": {
+      "chromium": 1433,
+      "firefox": 1490,
+      "webkit": 1770
+    },
+    "[\"visual.spec.ts\",\"word-cloud rect dark demo visual baseline\"]": {
+      "chromium": 1396,
+      "webkit": 1664
+    },
+    "[\"visual.spec.ts\",\"word-cloud rect light demo visual baseline\"]": {
+      "chromium": 1486,
+      "firefox": 1331,
+      "webkit": 1694
+    },
+    "[\"visual.spec.ts\",\"word-cloud search dark demo visual baseline\"]": {
+      "chromium": 1123,
+      "firefox": 1217,
+      "webkit": 1488
+    },
+    "[\"visual.spec.ts\",\"word-cloud search light demo visual baseline\"]": {
+      "chromium": 1586,
+      "firefox": 1613,
+      "webkit": 1522
+    },
+    "[\"visual.spec.ts\",\"word-cloud text dark demo visual baseline\"]": {
+      "chromium": 1541,
+      "firefox": 1356,
+      "webkit": 1447
+    },
+    "[\"visual.spec.ts\",\"word-cloud text light demo visual baseline\"]": {
+      "chromium": 1139,
+      "firefox": 1629,
+      "webkit": 1970
+    },
+    "[\"vue.spec.ts\",\"area demos render charts\"]": {
+      "firefox": 2762,
+      "webkit": 2119
+    },
+    "[\"vue.spec.ts\",\"bar demos render charts\"]": {
+      "chromium": 1758,
+      "firefox": 2744,
+      "webkit": 2799
+    },
+    "[\"vue.spec.ts\",\"built-in Basic demo switches states and reloads\"]": {
+      "chromium": 3343,
+      "firefox": 5241,
+      "webkit": 5462
+    },
+    "[\"vue.spec.ts\",\"bullet demos render charts\"]": {
+      "chromium": 1062,
+      "firefox": 2002,
+      "webkit": 2488
+    },
+    "[\"vue.spec.ts\",\"core demos render charts\"]": {
+      "chromium": 3623,
+      "firefox": 4171,
+      "webkit": 4383
+    },
+    "[\"vue.spec.ts\",\"gauge demos render charts\"]": {
+      "chromium": 985,
+      "firefox": 1298,
+      "webkit": 2124
+    },
+    "[\"vue.spec.ts\",\"line demo toggles loading\"]": {
+      "chromium": 1467,
+      "firefox": 2132
+    },
+    "[\"vue.spec.ts\",\"line demos render charts\"]": {
+      "chromium": 1124,
+      "firefox": 1789,
+      "webkit": 2621
+    },
+    "[\"vue.spec.ts\",\"liquid-fill demos render charts\"]": {
+      "chromium": 930,
+      "firefox": 3107,
+      "webkit": 1739
+    },
+    "[\"vue.spec.ts\",\"pie demos render charts\"]": {
+      "chromium": 1813,
+      "firefox": 2473,
+      "webkit": 2691
+    },
+    "[\"vue.spec.ts\",\"radar demos render charts\"]": {
+      "chromium": 1106,
+      "firefox": 1005,
+      "webkit": 1782
+    },
+    "[\"vue.spec.ts\",\"stacked area tooltip shows missing ranges and recovers when data returns\"]": {
+      "chromium": 2966,
+      "firefox": 3853,
+      "webkit": 4994
+    },
+    "[\"vue.spec.ts\",\"word-cloud demos render charts\"]": {
+      "chromium": 1670,
+      "firefox": 2557,
+      "webkit": 2944
+    },
+    "[\"word-cloud.spec.ts\",\"word cloud search highlights without moving labels and clears the match\"]": {
+      "chromium": 1610,
+      "firefox": 2939,
+      "webkit": 4506
+    },
+    "[\"word-cloud.spec.ts\",\"word cloud tags support real pointer selection, legend filtering and state recovery\"]": {
+      "chromium": 4653,
+      "firefox": 5048,
+      "webkit": 5491
+    },
+    "[\"word-cloud.spec.ts\",\"word cloud 圆形气泡 floats and honors reduced motion\"]": {
+      "chromium": 3575,
+      "firefox": 2594,
+      "webkit": 3842
+    },
+    "[\"word-cloud.spec.ts\",\"word cloud 文字 floats and honors reduced motion\"]": {
+      "chromium": 4130,
+      "firefox": 4566
+    },
+    "[\"word-cloud.spec.ts\",\"word cloud 矩形标签 floats and honors reduced motion\"]": {
+      "chromium": 3622,
+      "firefox": 2818,
+      "webkit": 4081
+    }
+  }
+}

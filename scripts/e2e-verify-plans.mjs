@@ -19,7 +19,8 @@ const plans = Object.fromEntries(
     return [id, JSON.parse(readFileSync(join(directory, matches[0]), 'utf8'))]
   }),
 )
-const result = verifyPlans(plans)
+const timings = JSON.parse(readFileSync(new URL('../e2e/timings.json', import.meta.url), 'utf8'))
+const result = verifyPlans(plans, timings)
 console.log(
-  `Verified all ${result.total} cases exactly once; seed=${result.seed}; ${partitions.map(({ id }, index) => `${id}=${result.counts[index]}`).join(', ')}`,
+  `Verified all ${result.total} cases exactly once; seed=${result.seed}; ${partitions.map(({ id }, index) => `${id}=${result.counts[index]} (${(result.estimatedMs[id] / 1000).toFixed(1)}s estimated)`).join(', ')}`,
 )

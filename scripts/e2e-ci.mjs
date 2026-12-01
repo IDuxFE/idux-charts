@@ -21,7 +21,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { partitions, caseId, collectCases, partitionCases, testList } from './e2e-partition.mjs'
+import { partitions, caseId, collectCases, createPlan, testList } from './e2e-partition.mjs'
 
 const [partitionId, ...args] = process.argv.slice(2)
 const partition = partitions.find(({ id }) => id === partitionId)
@@ -72,14 +72,13 @@ function listTests(extra = []) {
 
 try {
   const cases = listTests()
-  const assignments = partitionCases(cases, seed)
+  const timings = JSON.parse(readFileSync(join(root, 'e2e/timings.json'), 'utf8'))
+  const plan = createPlan(cases, seed, timings)
+  const { assignments } = plan
   const selected = assignments[partitionId]
   if (!selected.length) throw new Error(`No tests assigned to ${partitionId}`)
   writeFileSync(listPath, testList(selected, browser))
-  writeFileSync(
-    manifestPath,
-    JSON.stringify({ seed, total: cases.length, assignments }, null, 2) + '\n',
-  )
+  writeFileSync(manifestPath, JSON.stringify(plan, null, 2) + '\n')
   // Playwright's test-list format accepts title prefixes. Verify its actual
   // selection, so an ambiguous title cannot silently duplicate/drop coverage.
   const actual = listTests([`--test-list=${listPath}`])
@@ -90,12 +89,12 @@ try {
     throw new Error(
       `Playwright test-list selection differs from seed ${seed}: extra=${JSON.stringify(actual.filter(id => !expected.includes(id)))}, missing=${JSON.stringify(expected.filter(id => !actual.includes(id)))}`,
     )
-  const message = `Random E2E partition: seed=${seed}, ${partitionId}=${selected.length}/${cases.length}`
+  const message = `Duration-balanced E2E partition: seed=${seed}, ${partitionId}=${selected.length}/${cases.length}, estimated=${(plan.estimatedMs[partitionId] / 1000).toFixed(1)}s`
   console.log(message)
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      `## Random browser assignment\n\n${message}\n\nThe complete assignment and selected test list are included in the browser report artifact.\n\n`,
+      `## Duration-balanced browser assignment\n\n${message}\n\nThe complete assignment and selected test list are included in the browser report artifact.\n\n`,
     )
   }
   if (!planOnly) {
