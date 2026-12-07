@@ -98,7 +98,7 @@ Vue 2.6 projects use `*ChartPublicProps` through their existing `DefineComponent
 
 ## ⌨️ Development
 
-Requires Node.js 22.14+ (22.x), 24.x or 26+, and pnpm 10+. CI uses Node.js 22.14.0 and pnpm 11.8.0.
+Requires Node.js 22.23.5+ (22.x), 24.15+ (24.x) or 26+, and pnpm 10+. CI uses Node.js 22.23.5 and pnpm 11.8.0.
 
 ```bash
 pnpm install

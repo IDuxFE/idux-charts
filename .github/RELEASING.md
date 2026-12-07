@@ -20,7 +20,7 @@ For published-package behavior changes, run `pnpm changelog`, select affected pa
 
 Keep Playwright pinned to the same exact version in the root and both Playgrounds. For shared site-style changes, run `pnpm exec playwright test e2e/site-layout.spec.ts e2e/visual.spec.ts` in all three browsers. Review changed dimensions and images before updating affected baselines, then rerun without `--update-snapshots`; retain existing tolerances. See [E2E maintenance](../e2e/README.md) for retries, reports and focused commands, and [performance baseline](../e2e/PERFORMANCE.md) for benchmarks.
 
-CI uses Node.js 22.14.0 and pnpm 11.8.0. Workspace lockfiles are untracked; workspace installs resolve declared ranges on every run. Prebuilt macOS tests use a separately cached minimal browser runtime keyed by platform, Node and manifest; see [E2E maintenance](../e2e/README.md#ci-and-reports). The pnpm store cache does not freeze resolution. Shared setup retains installation scripts / canvas for checks and versioning, while lightweight root installs skip them; consumer installs run their own scripts for vue-demi.
+CI uses Node.js 22.23.5 and pnpm 11.8.0. Workspace lockfiles are untracked; workspace installs resolve declared ranges on every run. Prebuilt macOS tests use a separately cached minimal browser runtime keyed by platform, Node and manifest; see [E2E maintenance](../e2e/README.md#ci-and-reports). The pnpm store cache does not freeze resolution. Shared setup retains installation scripts / canvas for checks and versioning, while lightweight root installs skip them; consumer installs run their own scripts for vue-demi.
 
 ## Upstream setup
 
