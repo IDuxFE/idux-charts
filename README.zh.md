@@ -96,7 +96,7 @@ Vue 2.6 项目通过现有的 `DefineComponent` 适配声明使用 `*ChartPublic
 
 ## ⌨️ 开发
 
-开发环境要求：Node.js 22.14+（22.x）、24.x 或 26+，以及 pnpm 10+。CI 使用 Node.js 22.14.0 和 pnpm 11.8.0。
+开发环境要求：Node.js 22.23.5+（22.x）、24.15+（24.x）或 26+，以及 pnpm 10+。CI 使用 Node.js 22.23.5 和 pnpm 11.8.0。
 
 ```bash
 pnpm install

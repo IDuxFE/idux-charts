@@ -7,7 +7,7 @@
 
 ## 开始开发
 
-使用 Node.js 22.14+（22.x）、24.x 或 26+，以及 pnpm 10+。
+使用 Node.js 22.23.5+（22.x）、24.15+（24.x）或 26+，以及 pnpm 10+。
 Fork 仓库后，从 `IDuxFE/idux-charts:main` 创建功能分支。
 
 ```sh

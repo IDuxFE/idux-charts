@@ -20,7 +20,7 @@
 
 根目录与两个 Playground 的 Playwright 保持同一精确版本。共享站点样式变更应在三个浏览器运行 `pnpm exec playwright test e2e/site-layout.spec.ts e2e/visual.spec.ts`；评审尺寸与图片后仅更新受影响基线，再不带 `--update-snapshots` 重跑，保留原有容差。重试、报告和针对性命令见 [E2E 维护说明](../e2e/README.zh.md)，性能测试见[性能基线](../e2e/PERFORMANCE.zh.md)。
 
-CI 使用 Node.js 22.14.0、pnpm 11.8.0。工作区锁文件不跟踪，工作区每次安装重新解析声明范围；pnpm store 缓存不冻结版本。预构建 macOS 测试使用按平台、Node 与 manifest 隔离缓存的精简浏览器运行环境，详见 [E2E 维护](../e2e/README.zh.md#ci-与报告)。共享 setup 为 checks 与版本更新保留安装脚本和 canvas，轻量任务跳过根安装脚本；消费者仍执行自身脚本以初始化 vue-demi。
+CI 使用 Node.js 22.23.5、pnpm 11.8.0。工作区锁文件不跟踪，工作区每次安装重新解析声明范围；pnpm store 缓存不冻结版本。预构建 macOS 测试使用按平台、Node 与 manifest 隔离缓存的精简浏览器运行环境，详见 [E2E 维护](../e2e/README.zh.md#ci-与报告)。共享 setup 为 checks 与版本更新保留安装脚本和 canvas，轻量任务跳过根安装脚本；消费者仍执行自身脚本以初始化 vue-demi。
 
 ## 上游配置
 

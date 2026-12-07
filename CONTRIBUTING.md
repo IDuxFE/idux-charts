@@ -8,7 +8,7 @@ privately using the [security policy](SECURITY.md).
 
 ## Getting started
 
-Use Node.js 22.14+ (22.x), 24.x or 26+, and pnpm 10+. Fork the repository and
+Use Node.js 22.23.5+ (22.x), 24.15+ (24.x) or 26+, and pnpm 10+. Fork the repository and
 create a feature branch from `IDuxFE/idux-charts:main`.
 
 ```sh

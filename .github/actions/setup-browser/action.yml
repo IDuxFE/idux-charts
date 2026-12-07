@@ -13,7 +13,7 @@ runs:
   steps:
     - uses: actions/setup-node@v6
       with:
-        node-version: '22.14.0'
+        node-version-file: .nvmrc
     # Cache only this isolated runtime. Root/consumer builds keep their normal
     # dependency resolution and script policy; no node_modules crosses platforms.
     - name: Restore browser tools
@@ -21,7 +21,7 @@ runs:
       uses: actions/cache@v5
       with:
         path: ${{ runner.temp }}/idux-browser-tools
-        key: browser-tools-v1-${{ runner.os }}-${{ runner.arch }}-node22.14-${{ hashFiles('package.json', '.github/actions/setup-browser/action.yml') }}
+        key: browser-tools-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package.json', '.github/actions/setup-browser/action.yml') }}
     - name: Install browser tools
       if: steps.tools.outputs.cache-hit != 'true'
       shell: bash
