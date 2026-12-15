@@ -16,6 +16,10 @@ export function playgroundCoverage(): Plugin {
     apply: 'build',
     // Istanbul consumes JavaScript after Vue/TypeScript transforms, not raw TS.
     enforce: 'post',
+    config() {
+      // Rolldown only retains the TypeScript mappings when build sourcemaps are enabled.
+      if (process.env.CHARTS_COVERAGE === '1') return { build: { sourcemap: 'hidden' } }
+    },
     transform(code, id) {
       if (process.env.CHARTS_COVERAGE !== '1') return
       const file = relative(root, id).replaceAll('\\', '/')
@@ -25,21 +29,21 @@ export function playgroundCoverage(): Plugin {
         /(?:\.d\.ts$|\/__tests__\/|\/dist\/|\/vite\.config\.ts$)/.test(file)
       )
         return
+      const sourceMap = this.getCombinedSourcemap()
       const instrumenter = createInstrumenter({
         esModules: true,
         produceSourceMap: true,
       })
-      return {
-        code: instrumenter.instrumentSync(
-          code,
-          file,
-          // Compose prior transforms so browser counters map back to library sources.
-          this.getCombinedSourcemap() as unknown as Parameters<
-            typeof instrumenter.instrumentSync
-          >[2],
-        ),
-        map: JSON.stringify(instrumenter.lastSourceMap()),
+      const instrumented = instrumenter.instrumentSync(
+        code,
+        file,
+        // Compose prior transforms so browser counters map back to library sources.
+        sourceMap as unknown as Parameters<typeof instrumenter.instrumentSync>[2],
+      )
+      if (!sourceMap.mappings && Object.keys(instrumenter.lastFileCoverage().statementMap).length) {
+        throw new Error(`Missing playground coverage source map: ${file}`)
       }
+      return { code: instrumented, map: JSON.stringify(instrumenter.lastSourceMap()) }
     },
   }
 }
