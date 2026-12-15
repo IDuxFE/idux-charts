@@ -61,6 +61,29 @@ function jsonFiles(path) {
   })
 }
 
+// Source maps can end a range at the next mapped token. Match only a unique
+// counter with the same start and ending line. For branches, match the type
+// and every arm in order so hits cannot be assigned to a different outcome.
+function alignMappedCounters(baseline, incoming) {
+  const span = loc => [loc.start.line, loc.start.column, loc.end.line]
+  const shapes = {
+    statementMap: span,
+    fnMap: fn => [span(fn.decl), span(fn.loc)],
+    branchMap: branch => [branch.type, span(branch.loc), ...branch.locations.map(span)],
+  }
+  for (const [kind, shape] of Object.entries(shapes)) {
+    const byShape = new Map()
+    for (const counter of Object.values(baseline[kind])) {
+      const key = JSON.stringify(shape(counter))
+      byShape.set(key, byShape.has(key) ? null : counter)
+    }
+    for (const [id, counter] of Object.entries(incoming[kind])) {
+      const match = byShape.get(JSON.stringify(shape(counter)))
+      if (match) incoming[kind][id] = structuredClone(match)
+    }
+  }
+}
+
 // A source map may map an expression's end to the end of its source line,
 // while Vitest retains the exact end column. Reuse the baseline location only
 // for a unique statement with the same start and end line and an open-ended end.
@@ -85,6 +108,7 @@ export async function mergeCoverage(unit, playgrounds) {
   const projects = new Set()
   for (const { project, coverage } of playgrounds) {
     if (!['vue2', 'vue3'].includes(project)) throw new Error(`Unknown playground: ${project}`)
+    const sourceMapped = Object.values(coverage).every(file => file.inputSourceMap)
     const remapped = await sourceMaps
       .createSourceMapStore()
       .transformCoverage(createCoverageMap(coverage))
@@ -92,7 +116,8 @@ export async function mergeCoverage(unit, playgrounds) {
     if (!Object.keys(normalized).length) throw new Error(`Empty coverage: ${project}`)
     for (const file of Object.keys(normalized)) {
       if (!map.files().includes(file)) throw new Error(`Source missing from unit baseline: ${file}`)
-      alignStatementEnds(map.fileCoverageFor(file).toJSON(), normalized[file])
+      if (sourceMapped) alignMappedCounters(map.fileCoverageFor(file).toJSON(), normalized[file])
+      else alignStatementEnds(map.fileCoverageFor(file).toJSON(), normalized[file])
     }
     map.merge(normalized)
     projects.add(project)
