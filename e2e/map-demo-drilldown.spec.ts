@@ -141,8 +141,9 @@ test.describe('map drilldown geometry and data', () => {
   test('map drilldown links real marker clicks with the cascader', async ({ page }) => {
     await page.goto(`${fixtureBaseURL}?demo-visual=map-drilldown`)
     const chart = await expectArea(page, '100000', '全国')
-    await selectArea(page, '广东省')
-    await expectArea(page, '440000', '广东省')
+    // Zhuhai has three districts, so the demo samples one unobstructed pin.
+    await selectArea(page, '珠海市')
+    await expectArea(page, '440400', '珠海市')
     const marker = await chart.evaluate(element => {
       const option = window.getDemoChart(element as HTMLElement)!.getOption() as any
       const { id, name } = option.series[0].data[0]

@@ -21,6 +21,6 @@ The site imports GeoJSON from `@idux/geo-areas`, a site-only dependency. Map dat
 - Source: ECharts 3.8.5 China map, decoded to standard GeoJSON by `@idux/geo-areas`.
 - [Distributed BSD 3-Clause license](../../../../public/china-map-data-LICENSE.txt).
 
-The drill-down demo loads regional boundaries with `loadGeoJSON(adcode)` and extracts district outlines from parent maps. See the [package documentation](https://iduxfe.github.io/geo-areas/) for the sources, coverage and terms of these additional boundaries.
+The drill-down demo uses `loadMap` to load regional boundaries and terminal outlines. Its cascader follows the administrative tree, including groups composed of several map features. See the [package documentation](https://iduxfe.github.io/geo-areas/) for the sources, coverage and terms of these additional boundaries.
 
 Data versions, upstream sources, transformations and coverage are maintained by [@idux/geo-areas](https://github.com/IDuxFE/geo-areas). Its package includes the source manifest and third-party licenses. The copies under `public/` preserve the map attributions in the built site.

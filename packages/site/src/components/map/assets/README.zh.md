@@ -21,6 +21,6 @@
 - 来源：ECharts 3.8.5 中国地图，由 `@idux/geo-areas` 解码为标准 GeoJSON。
 - [随站点分发的 BSD 3-Clause 许可证](../../../../public/china-map-data-LICENSE.txt)。
 
-下钻示例通过 `loadGeoJSON(adcode)` 按需加载区域边界，并从上级地图提取区县轮廓；这些边界的来源、覆盖范围和使用条款见 [geo-areas 官网](https://iduxfe.github.io/geo-areas/)。
+下钻示例通过 `loadMap` 按需加载区域边界与末级轮廓；级联选择沿用行政树，支持由多个地图要素组成的行政分组；这些边界的来源、覆盖范围和使用条款见 [geo-areas 官网](https://iduxfe.github.io/geo-areas/)。
 
 数据版本、上游来源、转换和覆盖范围由 [@idux/geo-areas](https://github.com/IDuxFE/geo-areas) 维护，其包内包含来源清单和第三方许可证。`public/` 下的副本用于在构建后的站点中保留地图署名信息。

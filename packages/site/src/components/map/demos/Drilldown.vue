@@ -3,7 +3,7 @@ import { computed, inject, nextTick, onBeforeUnmount, ref, shallowRef, unref, wa
 import { IxCascader, type CascaderData } from '@idux/components/cascader'
 import { Down, Right, Empty, addIconDefinitions } from '@idux/components/icon'
 import { chinaAreaTree, getChinaArea } from '@idux/geo-areas/china'
-import { hasGeoJSON, loadGeoJSON } from '@idux/geo-areas/geojson'
+import { hasGeoJSON, loadMap, type LoadedMap, type MapTarget } from '@idux/geo-areas/geojson'
 import china from '@idux/geo-areas/geojson/china.json'
 import type { ChinaArea, DeepReadonly, MapGeoJSON } from '@idux/geo-areas/types'
 import {
@@ -68,7 +68,7 @@ const transitioning = ref(false)
 const mapChart = ref<ChartInstanceMethods>()
 const error = ref(false)
 const revision = ref(0)
-const view = shallowRef<{ code: string; map: string; features: Feature[]; data: StatusItem[] }>()
+const view = shallowRef<{ code: string; map: string; targets: MapTarget[]; data: StatusItem[] }>()
 let requestId = 0
 const transition = createMapTransition(() => mapChart.value?.getEChartsInstance())
 let loadingTimer: ReturnType<typeof setTimeout> | undefined
@@ -82,24 +82,38 @@ function descendants(area: Area): Area[] {
 
 // 区县轮廓从父级地图中提取；直辖市的虚拟市级、港澳分组也按子区域匹配。
 // 文字行政树与地图边界的覆盖不同：找不到边界时展示空状态，不借用别的区域。
-async function loadAreaMap(area: Area): Promise<MapGeoJSON | undefined> {
-  if (area.level === 'country') {
-    return china as MapGeoJSON
-  }
+async function loadAreaMap(area: Area): Promise<LoadedMap | undefined> {
+  if (area.level === 'country') return loadMap('china')
+  if (hasGeoJSON(area.adcode)) return loadMap(area.adcode)
+
+  // 当前地图已提供末级目标时，直接交给 geo-areas 加载轮廓。
+  const currentTarget = view.value?.targets.find(target => target.code === area.adcode)
+  if (currentTarget) return loadMap(currentTarget)
+
   let source = area
   while (!hasGeoJSON(source.adcode) && source.parentCode) {
     source = getChinaArea(source.parentCode)!
   }
   if (!hasGeoJSON(source.adcode)) return
-  const geometry = await loadGeoJSON(source.adcode)
-  if (source.adcode === area.adcode) return geometry
+  const { data, targets } = await loadMap(source.adcode)
+  const target =
+    targets.find(item => item.code === area.adcode) ??
+    targets.find(item => item.names['zh-CN'] === area.name['zh-CN'])
+  if (target) return loadMap(target)
+
+  // 香港岛等行政分组由多个子区域组成，保留组内边界和可点击目标。
   const areas = descendants(area)
   const codes = new Set(areas.map(item => item.adcode))
   const names = new Set(areas.map(item => item.name['zh-CN']))
-  const features = geometry.features.filter(
+  const features = data.features.filter(
     ({ properties }) => codes.has(properties.code) || names.has(properties.names['zh-CN']),
   )
-  return features.length ? { ...geometry, features } : undefined
+  if (!features.length) return
+  const featureCodes = new Set(features.map(({ properties }) => properties.code))
+  return {
+    data: { ...data, features },
+    targets: targets.filter(item => featureCodes.has(item.code)),
+  }
 }
 
 const pieces = createMapPieces(
@@ -128,13 +142,14 @@ watch(
     error.value = false
     try {
       // 只在切换时请求地图分块，先加载并注册，再把新配置交给 IxMapChart。
-      const geometry = await loadAreaMap(area)
+      const loaded = await loadAreaMap(area)
       if (id !== requestId) return
       clearLoadingTimer()
-      if (!geometry) {
+      if (!loaded) {
         view.value = undefined
         return
       }
+      const { data: geometry, targets } = loaded
       // ECharts 通过固定名称 china 识别中国地图，并自动绘制南海诸岛插图。
       const map = area.level === 'country' ? 'china' : `drilldown-${area.adcode}`
       registerMap(map, geometry as Parameters<typeof registerMap>[1])
@@ -150,7 +165,7 @@ watch(
       const nextView = {
         code: area.adcode,
         map,
-        features,
+        targets,
         data: sampled.map(({ feature }) => {
           const value = Math.floor(Math.random() * 901)
           return {
@@ -272,19 +287,19 @@ const breadcrumb = computed(() =>
 const hint = computed(() =>
   selectedArea.value.level === 'district'
     ? '已到区县级，可通过级联选择查看其他地区。'
-    : view.value?.features.some(feature => feature.properties.code !== selectedCode.value)
+    : view.value?.targets.length
       ? '点击区域或标记下钻，也可通过级联选择切换地区。'
       : '当前仅提供本级轮廓，可通过级联选择查看其他地区。',
 )
 
 function drilldown(params: { name?: string }) {
   if (loading.value || transitioning.value) return
-  const feature = view.value?.features.find(feature => feature.properties.name === params.name)
-  if (!feature) return
+  const target = view.value?.targets.find(item => item.names['zh-CN'] === params.name)
+  if (!target) return
   const areas = descendants(selectedArea.value)
   const next =
-    areas.find(area => area.adcode === feature.properties.code) ??
-    areas.find(area => area.name['zh-CN'] === feature.properties.names['zh-CN'])
+    areas.find(area => area.adcode === target.code) ??
+    areas.find(area => area.name['zh-CN'] === target.names['zh-CN'])
   if (next && next.adcode !== selectedCode.value) selectedCode.value = next.adcode
 }
 </script>
