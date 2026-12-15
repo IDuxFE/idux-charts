@@ -54,7 +54,7 @@ const series = [
 <IxMapChart :geo="geo" :series="series" style="height: 480px" />
 ```
 
-世界地图可导入 `@idux/geo-areas/geojson/world.json`。区域名必须与 GeoJSON 的 `properties.name` 匹配：包内中国地图使用 `北京市`、`广东省` 等全称，世界地图使用中文名称。异步加载地图时，先完成加载和注册再渲染图表。
+世界地图可导入 `@idux/geo-areas/geojson/world.json`。区域名必须与 GeoJSON 的 `properties.name` 匹配：包内中国地图使用 `北京市`、`广东省` 等全称，世界地图使用中文名称。下钻时可调用 `loadMap('china')`，用返回的 `data` 注册地图，按区域代码从 `targets` 找到点击目标，再传给 `loadMap(target)` 加载下一级。末级轮廓的 `targets` 为空。
 
 | 属性                   | 类型              | 默认值       | 说明                                                  |
 | ---------------------- | ----------------- | ------------ | ----------------------------------------------------- |
