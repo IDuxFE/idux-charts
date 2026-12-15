@@ -62,6 +62,36 @@ test('maps compiled browser counters back to original TypeScript sources', async
   assert.equal(map.getCoverageSummary().lines.total, 2)
 })
 
+test('matches source-mapped statement, function and branch ends to the unit counters', async () => {
+  const unit = sample(source)
+  const browser = sample('compiled.js', [0, 1])
+  for (const [file, hits] of [
+    [unit[source], 0],
+    [browser['compiled.js'], 1],
+  ]) {
+    const loc = file.statementMap[1]
+    file.fnMap[0] = { name: 'example', loc, decl: loc }
+    file.f[0] = hits
+    file.branchMap[0] = { type: 'default-arg', loc, locations: [loc] }
+    file.b[0] = [hits]
+  }
+  // Generated column 10 maps to original column 12; Vitest ends the same range at 10.
+  browser['compiled.js'].inputSourceMap = {
+    version: 3,
+    sources: [source],
+    names: [],
+    mappings: 'AAAA,UAAU;AACV,UAAY',
+  }
+  const map = await mergeCoverage(
+    unit,
+    ['vue2', 'vue3'].map(project => ({ project, coverage: browser })),
+  )
+  const summary = map.getCoverageSummary()
+  assert.equal(summary.statements.total, 2)
+  assert.equal(summary.functions.covered, 1)
+  assert.equal(summary.branches.covered, 1)
+})
+
 test('rejects missing Vue results, empty counters and sources absent from the baseline', async () => {
   await assert.rejects(
     mergeCoverage(sample(source), [{ project: 'vue2', coverage: sample(source) }]),
