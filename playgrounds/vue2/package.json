@@ -19,7 +19,7 @@
     "@vue/composition-api": "1.7.2"
   },
   "devDependencies": {
-    "vite": "8.3.5",
+    "vite": "8.3.7",
     "@playwright/test": "1.64.1"
   },
   "engines": {
