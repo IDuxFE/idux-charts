@@ -41,7 +41,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           install-scripts: 'false'
-      - uses: changesets/action/select-mode@v2.1.2
+      - uses: changesets/action/select-mode@v2.2.0
         id: mode
 
   # version:release reinstalls workspace dependencies; retain normal scripts/native setup.
@@ -97,7 +97,7 @@ jobs:
             echo 'release=false' >> "$GITHUB_OUTPUT"
             echo "::notice::Skipping superseded release $GITHUB_SHA; main is now $latest."
           fi
-      - uses: changesets/action/version@v2.1.2
+      - uses: changesets/action/version@v2.2.0
         if: steps.current.outputs.release == 'true'
         with:
           github-token: ${{ secrets.RELEASE_GITHUB_TOKEN || github.token }}
@@ -147,7 +147,7 @@ jobs:
             echo 'release=false' >> "$GITHUB_OUTPUT"
             echo "::notice::Skipping superseded release $GITHUB_SHA; main is now $latest."
           fi
-      - uses: changesets/action/publish@v2.1.2
+      - uses: changesets/action/publish@v2.2.0
         if: steps.current.outputs.release == 'true'
         id: publish
         with:
